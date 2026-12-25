@@ -2,6 +2,8 @@
   'use strict';
   const $ = selector => document.querySelector(selector);
   const pages = [...document.querySelectorAll('.screen')];
+  // 기존 숫자 주소를 유지하고 발표 순서와 주소를 분리한다.
+  const positions = new Map(pages.map((page, i) => [page.dataset.index, i+1]));
   const menu = $('#menu');
   const compact = matchMedia('(max-width:800px), (max-height:500px), (orientation:portrait)');
   let pageNo = 1;
@@ -12,13 +14,13 @@
     const leavingPage = current().contains(document.activeElement);
     current().classList.remove('active');
     pageNo = value;
-    const day = Math.ceil(pageNo / 8);
-    const period = Math.ceil(pageNo / 2);
     const section = current();
+    const period = Number(section.dataset.period);
+    const day = Math.ceil(period/4);
     section.classList.add('active');
     const query = '?day='+day;
     const block = 'block-'+period;
-    const anchor = query+'#'+pageNo;
+    const anchor = query+'#'+section.dataset.index;
     if (location.search + location.hash !== anchor) history.replaceState(null,'',anchor);
     $('#home').href = 'index.html'+query+'#'+block;
     $('#prev').disabled = pageNo === 1;
@@ -37,9 +39,8 @@
   }
   function byUrl() {
     const day = Number(new URLSearchParams(location.search).get('day'));
-    const page = /^#\d+$/.test(location.hash) ? Number(location.hash.slice(1)) : 0;
-    show(page >=1 && page<=pages.length ? page :
-      (Number.isInteger(day) && day>=1 && day<=5 ? (day-1)*8+1 : 1));
+    const first = Number.isInteger(day) && day>=1 && day<=5 ? (day-1)*8+1 : 1;
+    show(positions.get(location.hash.slice(1)) || positions.get(String(first)));
   }
   function setReading() {
     document.body.classList.toggle('reading', reading || compact.matches);
@@ -59,7 +60,7 @@
   $('#prev').onclick = () => show(pageNo - 1);
   $('#next').onclick = () => show(pageNo + 1);
   menu.querySelectorAll('[data-page]').forEach(button => {
-    button.onclick = () => {menu.close();show(Number(button.dataset.page));};
+    button.onclick = () => {menu.close();show(positions.get(button.dataset.page));};
   });
   $('#size').onclick = () => {reading = !reading;setReading();window.scrollTo(0,0);};
   compact.addEventListener('change',setReading);

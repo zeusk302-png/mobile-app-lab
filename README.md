@@ -6,6 +6,16 @@
 
 첫 화면에서 **파란 오후**와 금액 **999**를 찾으세요. 한 번에 하나씩 금액을 바꾸고 **등록**을 누르세요. 이 앱은 가격을 검사하고 안내 문구만 보여 줍니다. 실제 음반을 저장하거나 판매하지 않습니다.
 
+## 강의 교재와 발표 자료
+
+20개 교시에 각각 동작 원리를 설명하는 Three.js 그림이 있습니다. 해당 그림이 화면에 보이면 자동으로 재생됩니다. 학생은 강의를 보면서 Android Studio와 실습용 앱만 사용하면 됩니다.
+
+- [정수와 문자열의 덧셈](https://zeusk302-png.github.io/mobile-app-lab/#principle-5)
+- [함수 호출과 반환값](https://zeusk302-png.github.io/mobile-app-lab/#syntax-7)
+- [등록 버튼과 상태 변화 발표 화면](https://zeusk302-png.github.io/mobile-app-lab/present.html?day=3#visual-11)
+
+발표 자료는 한 교시 세 장씩 총 60장입니다. 화살표 키로 이동하고 M으로 목차를 엽니다. 동작 줄이기 설정을 켜거나 WebGL 2를 쓸 수 없는 환경에서는 정지 그림과 단계별 설명을 함께 볼 수 있습니다.
+
 ## 처음 열 때
 
 1. Android Studio의 Clone Repository 또는 Get from VCS에서 `https://github.com/zeusk302-png/mobile-app-lab.git`을 복제합니다. Windows에서는 `C:\Lab\AlbumLab`처럼 짧은 영문 경로를 권장합니다.
@@ -65,3 +75,12 @@ Android Studio의 SDK Manager에서 필요한 SDK를 미리 설치합니다. 앱
 - [Compose 설정 안내](https://developer.android.com/develop/ui/compose/setup-compose-dependencies-and-compiler)
 
 Gradle Wrapper는 [Gradle 8.13 공식 저장소](https://github.com/gradle/gradle/tree/v8.13.0)에서 가져왔습니다. 관련 고지는 `gradle/wrapper/LICENSE.txt`와 `NOTICE.txt`에 있습니다.
+
+## 교재를 수정할 때
+
+저장소 최상위 폴더에서 Python 3으로 아래 명령을 실행합니다. 실습 앱의 Gradle 빌드와는 별개입니다.
+
+- 본문, 문법, 응용 사례, 3D 장면은 각각 `lessons.json`, `basics.json`, `cases.json`, `scenes.json`에 들어 있습니다. 모두 `book` 폴더에서 수정합니다.
+- `python -B book/render.py`로 교재와 발표 자료를 다시 만듭니다. 발표 자료의 기존 숫자 ID 40개는 직접 편집하며, 교시별 그림 20개는 자동으로 교체됩니다.
+- 3D 그림이나 값이 달라졌다면 Playwright와 Chrome이 설치된 환경에서 `python -B book/posters.py`를 실행해 정지 그림도 갱신합니다.
+- 배포 시 브라우저는 저장소에 포함된 [Three.js 0.180.0](docs/vendor/three-license.txt)을 사용합니다. `book/three-exports.js`의 내보내기 목록을 esbuild 0.25.11로 묶었습니다.

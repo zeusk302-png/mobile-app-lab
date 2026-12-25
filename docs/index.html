@@ -8,14 +8,16 @@
 <meta name="theme-color" content="#faf9f5">
 <link rel="icon" href="assets/disc.svg">
 <link rel="preload" href="assets/pretendard.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=read">
-<script defer src="reading.js"></script>
+<link rel="stylesheet" href="site.css?v=depth">
+<link rel="stylesheet" href="motion.css?v=1">
+<script type="module" src="motion.js?v=1"></script>
+<script defer src="reading.js?v=depth"></script>
 </head>
 <body>
 <a class="skip" href="#course">수업 본문으로 이동</a>
 <header class="mast"><div class="wrap head">
 <a class="brand" href="#day-1"><img src="assets/disc.svg" alt="" width="36" height="36">모바일앱개발 강의 교재</a>
-<span>2027. 1. 11. ~ 1. 15.</span><a class="setup" href="#setup">Android Studio 준비</a>
+<span>2027. 1. 11. ~ 1. 15.　 ·　 Kotlin과 Jetpack Compose</span><a class="setup" href="#setup">Android Studio 준비</a>
 <a class="present" href="present.html">강사용 발표 화면 ↗</a></div></header>
 <div class="rail"><nav class="wrap" id="days" aria-label="날짜별 차례"><a href="#day-1"><span>1일차</span><b class="long">첫 실행</b><b class="short">첫 실행</b></a><a href="#day-2"><span>2일차</span><b class="long">Kotlin 조건문</b><b class="short">조건문</b></a><a href="#day-3"><span>3일차</span><b class="long">Compose 화면</b><b class="short">화면 구성</b></a><a href="#day-4"><span>4일차</span><b class="long">오류 찾기</b><b class="short">오류 찾기</b></a><a href="#day-5"><span>5일차</span><b class="long">개별 과제</b><b class="short">개별 과제</b></a></nav></div>
 <main id="course">
@@ -23,7 +25,8 @@
 <div class="hero">
 <div class="intro"><div class="date">1일차　 /　 1월 11일(월)　 18:00~22:00</div>
 <h1 class="headline">1,000원짜리 음반이<br>거절되는 이유</h1>
-<p class="brief">강사가 음반 등록 앱으로 가격 조건을 시연합니다. 3교시부터 각자 Android Studio에서 같은 앱을 실행하고 음반명을 바꿉니다.</p></div>
+<p class="brief">AI가 만든 음반 등록 앱에 500원과 45,000원을 넣으면 예상대로 동작합니다. 그런데 안내에 적힌 최저가를 그대로 넣으면 거절됩니다. 코드를 읽어야 하는 이유가 여기에 있습니다.</p>
+<p class="plan">Kotlin 첫 수업 · 강사 시연 후 Android Studio에서 첫 실행</p></div>
 <div id="preview"><div class="cover" aria-hidden="true">
 <div class="groove"></div>
 <div class="sleeve">
@@ -44,40 +47,52 @@
 </g></svg>
 <div id="titleArt">파란 오후</div><div class="catalog">STEREO　 /　33⅓ RPM</div>
 </div></div>
-</div>
+<div class="handset"><img src="assets/00_1000.png" width="720" height="1520" alt="파란 오후를 1000원에 등록하려 하자 가격 조건을 확인하라는 문구가 나옵니다."></div></div>
 </div>
 <div class="sectionhead"><h2>1일차 수업</h2><a href="present.html?day=1">강사용 발표 화면 ↗</a></div>
 <div class="path">
 <aside><div class="sticky"><nav aria-label="1일차 교시"><a href="#block-1"><span>01</span><b>상품 등록 조건</b><small>18:00~18:50</small></a><a href="#block-2"><span>02</span><b>AI 예제 검토</b><small>19:00~19:50</small></a><a href="#block-3"><span>03</span><b>프로젝트 열기</b><small>20:00~20:50</small></a><a href="#block-4"><span>04</span><b>저장과 재실행</b><small>21:00~21:50</small></a></nav>
-<p>매시 50분 수업 후 10분간 쉽니다. 마지막 10분은 작업한 파일과 자리를 정리합니다.</p></div></aside>
+<p>매시 정각부터 50분 수업합니다. 21시 50분에는 작업을 저장하고 자리를 정리합니다.</p></div></aside>
 <div class="lessons"><article id="block-1">
-<div class="overline">1교시　 18:00~18:50</div>
-<h3>상품 등록 조건</h3><p>판매자가 가격을 입력한 뒤 등록 버튼을 누르면 앱은 가격이 비어 있는지, 금액이 1,000원 이상인지 검사합니다. 강사가 세 가지 입력을 비교합니다.</p>
+<div class="overline"><span>1일차 1교시　 18:00~18:50</span><a href="present.html?day=1#visual-1">원리 그림 크게 보기 ↗</a></div>
+<h3>상품 등록 조건</h3><p>대회 과제는 판매자가 등록 버튼을 누를 때 가격을 검사하고 1,000원부터 허용하라고 합니다. 먼저 강사가 음반 한 장의 가격을 바꿔 가며 앱을 시연합니다.</p>
+<section class="principle" id="principle-1">
+<h4>판매 가격이 바뀌면 무엇을 다시 검사할까?</h4><figure class="motion" id="motion-1" data-scene="{&quot;n&quot;:1,&quot;kind&quot;:&quot;phone&quot;,&quot;steps&quot;:[[&quot;&quot;,&quot;가격을 입력하세요&quot;,&quot;입력 누락&quot;,&quot;빈칸&quot;],[&quot;0&quot;,&quot;가격 조건을 확인하세요&quot;,&quot;기준 미달&quot;,&quot;0원&quot;],[&quot;1001&quot;,&quot;등록 가능&quot;,&quot;검사 통과&quot;,&quot;1,001원&quot;]]}" aria-label="판매 가격이 바뀌면 무엇을 다시 검사할까?">
+<div class="stage3d" aria-hidden="true"><img alt="" loading="lazy" width="900" height="660" src="assets/steps/1.webp"><canvas width="900" height="660"></canvas></div>
+<ol class="trace"><li><b>판매 가격을 비우고 등록</b><span>금액을 비교하기 전에 입력이 빠졌다고 알려 줍니다.</span></li><li><b>0을 넣고 등록</b><span>0도 숫자입니다. 다만 허용되는 최저가보다 작습니다.</span></li><li><b>1001을 넣고 등록</b><span>최저가를 넘었습니다. 버튼 아래에 성공 문구가 나타납니다.</span></li></ol></figure></section>
+
 <dl class="tracks"><dt>기본반</dt><dd>빈칸과 0원이 서로 다른 안내를 받는 이유를 이해한다.</dd>
 <dt>심화반</dt><dd>검사를 시작하는 시점과 허용할 금액의 범위를 구분한다.</dd></dl>
 
 <section class="unit">
 <h4>가격을 비운 경우와 0원을 쓴 경우</h4>
-<p>판매자가 사진과 제목만 넣은 음반을 등록하려고 합니다. 강사가 먼저 판매 가격을 비운 채 등록합니다.</p>
+<p>판매자가 중고 음반을 올리려다 가격을 빠뜨렸습니다. 구매자는 이 음반을 무료로 받을 수 있다고 생각해도 될까요?</p>
 <blockquote>“가격을 입력하지 않았어요.”와 “가격을 0원으로 정했어요.”는 서로 다른 상황입니다.</blockquote>
 <ol><li>가격이 비어 있으면 앱은 ‘가격을 입력하세요’라고 안내합니다.</li><li>0을 넣으면 금액은 있지만 최저가를 충족하지 못합니다.</li><li>1001을 넣으면 가격 조건을 통과해 ‘등록 가능’이 보입니다.</li></ol>
 <p class="explain">빈칸은 입력이 빠진 경우입니다. 0원은 숫자를 입력했지만 허용 범위를 벗어난 경우입니다.</p>
 </section><section class="unit">
 <h4>등록 버튼을 누르는 순간</h4>
-<p>2026년 전국기능경기대회 과제 Vinyl Groove의 상품 등록 기능 중 가격 검사 부분을 살펴봅니다.</p>
+<p>2026년 전국기능경기대회 과제 Vinyl Groove에서 상품을 올리려면 사진, 제목, 아티스트, 장르, 상태, 가격, 거래 방법이 모두 필요합니다. 수업용 앱에서는 그중 가격 한 칸을 맡습니다.</p>
 <table><thead><tr><th>항목</th><th>과제에서 요구한 동작</th></tr></thead><tbody><tr><td>검사 시점</td><td>등록하기 버튼을 눌렀을 때</td></tr><tr><td>가격</td><td>필수 입력, 1,000원 이상</td></tr><tr><td>검사 실패</td><td>오류 안내 표시</td></tr></tbody></table>
 <ol><li>판매자가 가격을 바꾸는 동안에는 판정 결과가 비어 있습니다.</li><li>등록 버튼을 누르면 현재 입력한 값을 검사합니다.</li><li>과제에서 ‘이상’이라고 했으므로 정확히 1,000원인 음반도 허용해야 합니다.</li></ol>
-<p class="explain">수업용 앱은 가격을 검사하고 문구를 표시합니다. 실제 상품을 서버에 등록하는 기능은 이번 수업에서 다루지 않습니다.</p>
+<p class="explain">대회 과제에서는 서버에 등록을 요청하고 성공하면 이전 화면으로 돌아갑니다. 이 앱의 ‘등록 가능’은 가격 검사를 통과했다는 뜻입니다. 판매 목록에는 아무것도 저장하지 않습니다.</p>
 </section>
+
+<section class="case" id="case-1"><h4>가격표에 적힌 ‘45,000원’을 그대로 옮기면?</h4><p>사람은 세 가지 표기를 모두 같은 금액으로 읽습니다. 이 앱은 입력한 글자부터 살핀 뒤에야 금액을 비교합니다.</p><dl class="pieces"><dt><code>45000원</code></dt><dd>마지막에 ‘원’이 붙어 있어 ‘숫자를 확인하세요’가 나옵니다. 입력 칸 이름에 이미 단위가 적혀 있습니다.</dd><dt><code>45,000</code></dt><dd>가운데 쉼표도 글자 하나로 취급합니다. 여기서도 ‘숫자를 확인하세요’가 나옵니다.</dd><dt><code>45000</code></dt><dd>다섯 글자가 모두 숫자입니다. 금액으로 바꾼 뒤 최저가를 넘으므로 ‘등록 가능’이 나옵니다.</dd></dl><p class="meaning">가격 안내에는 읽기 편하게 쉼표가 들어갑니다. 입력 칸 옆에 ‘숫자만 입력’이라는 설명을 덧붙이면 판매자가 같은 실수를 줄일 수 있습니다.</p></section>
 </article><article id="block-2">
-<div class="overline">2교시　 19:00~19:50</div>
-<h3>AI 예제 검토</h3><p>AI가 작성한 예제에서 500원은 거절되고 45,000원은 통과합니다. 강사가 가격을 1,000원으로 바꿔 앞선 두 사례에서 드러나지 않은 문제를 보여 줍니다.</p>
+<div class="overline"><span>1일차 2교시　 19:00~19:50</span><a href="present.html?day=1#visual-2">원리 그림 크게 보기 ↗</a></div>
+<h3>AI 예제 검토</h3><p>과제의 시연 순서에 등장하는 두 금액으로 먼저 확인합니다. AI가 만든 앱이 시연과 똑같이 작동해도, 개발자는 과제에 적힌 한 단어까지 구현됐는지 판단해야 합니다.</p>
+<section class="principle" id="principle-2">
+<h4>AI가 쓴 규칙과 과제의 규칙이 갈리는 한 지점</h4><figure class="motion" id="motion-2" data-scene="{&quot;n&quot;:2,&quot;kind&quot;:&quot;compare&quot;,&quot;rules&quot;:[&quot;과제 · 1,000원 이상&quot;,&quot;예제 · 1,000원 초과&quot;,[500,1000,45000],&quot;ge&quot;,&quot;gt&quot;],&quot;steps&quot;:[500,45000,1000]}" aria-label="AI가 쓴 규칙과 과제의 규칙이 갈리는 한 지점">
+<div class="stage3d" aria-hidden="true"><img alt="" loading="lazy" width="900" height="660" src="assets/steps/2.webp"><canvas width="900" height="660"></canvas></div>
+<ol class="trace"><li><b>500원</b><span>최저가보다 작아서 두 규칙이 모두 거절합니다.</span></li><li><b>45,000원</b><span>최저가보다 커서 두 규칙이 모두 허용합니다.</span></li><li><b>1,000원</b><span>과제의 ‘이상’은 이 가격을 포함합니다. 예제의 ‘초과’는 이 가격을 빼버립니다.</span></li></ol></figure></section>
+
 <dl class="tracks"><dt>기본반</dt><dd>화면 안내와 실제 판정이 어긋나는 금액을 확인한다.</dd>
 <dt>심화반</dt><dd>최저가의 바로 아래와 위만 검사하면 놓치는 오류를 이해한다.</dd></dl>
 
 <section class="unit">
 <h4>두 금액이 예상대로 처리된 예제</h4>
-<p>강사가 과제에 나온 두 금액을 차례대로 시연합니다. 앱의 입력 칸에는 쉼표와 원 단위를 빼고 숫자만 넣습니다.</p>
+<p>대회 과제 25~26쪽에서 판매자는 500원을 넣고 가격 오류를 본 뒤 45,000원으로 고쳐 등록합니다. 실습 앱에는 쉼표와 단위를 빼고 숫자만 넣습니다.</p>
 <table><thead><tr><th>입력</th><th>시작본에서 보이는 결과</th></tr></thead><tbody><tr><td>500</td><td>가격 조건을 확인하세요</td></tr><tr><td>45000</td><td>등록 가능</td></tr></tbody></table>
 <ol><li>500은 최저가보다 낮아 등록이 거절됩니다.</li><li>45000은 최저가보다 높아 등록할 수 있습니다.</li><li>두 사례 모두 입력값과 최저가가 서로 다릅니다.</li></ol>
 <p class="explain">‘1,000원 이상’과 ‘1,000원 초과’는 500원과 45,000원에서 결과가 같습니다. 두 조건을 구분하려면 1,000원이 필요합니다.</p>
@@ -88,16 +103,30 @@
 <ol><li>빈칸과 999는 예상대로 각각 입력 누락과 최저가 미달 안내가 나옵니다.</li><li>1000은 안내에 적힌 최저가와 같은데도 거절됩니다.</li><li>1원을 올려 1001을 넣으면 등록할 수 있습니다.</li></ol>
 <p class="explain">“가격에 1000을 넣고 등록을 누르면 허용되어야 하는데, 가격 조건을 확인하라는 안내가 나옵니다.”처럼 입력값과 실제 결과를 함께 말하면 오류를 재현하기 쉽습니다.</p>
 </section>
+
+<section class="case" id="case-2"><h4>같은 시연을 통과한 세 가지 가격 규칙</h4><p>AI가 아래 세 가지 규칙을 제안했다고 가정해 봅시다. 어느 규칙이든 500원은 거절하고 45,000원은 허용합니다.</p><dl class="pieces"><dt>45,000원만 허용</dt><dd>45,001원에서 바로 문제가 드러납니다. 판매 가격이 더 높은데도 예시와 액수가 다르다는 이유로 거절합니다.</dd><dt>1,000원 초과</dt><dd>45,001원도 통과합니다. 하지만 최저가로 팔려는 사람은 가격을 1원 올려야 합니다.</dd><dt>1,000원 이상</dt><dd>45,001원도, 정확히 1,000원도 통과합니다. 이 규칙이 과제의 ‘이상’과 일치합니다.</dd></dl><p class="meaning">45,001원은 첫 번째 규칙을 가려내고, 1,000원은 두 번째와 세 번째를 구별합니다. 결과가 갈리는 금액을 고르면 짧은 시연으로도 코드의 차이를 설명할 수 있습니다.</p></section>
 </article><article id="block-3">
-<div class="overline">3교시　 20:00~20:50</div>
-<h3>프로젝트 열기</h3><p>이제 각자 실습 PC에 준비된 AlbumLab 프로젝트를 엽니다. Android Studio가 코드를 편집하고 실행하는 도구라면, Gradle은 그 코드를 앱으로 만드는 작업을 맡습니다.</p>
+<div class="overline"><span>1일차 3교시　 20:00~20:50</span><a href="present.html?day=1#visual-3">원리 그림 크게 보기 ↗</a></div>
+<h3>프로젝트 열기</h3><p>Kotlin은 앱의 동작을 적는 프로그래밍 언어입니다. Android Studio는 코드를 읽고 고쳐서 실행하는 작업 공간이고, Gradle은 코드를 기기에 설치할 수 있는 앱으로 만드는 과정을 관리합니다. 여기서부터 직접 실행합니다.</p>
+<section class="principle" id="principle-3">
+<h4>Run을 누르면 기기에서 앱이 열리기까지</h4><figure class="motion" id="motion-3" data-scene="{&quot;n&quot;:3,&quot;kind&quot;:&quot;stack&quot;,&quot;steps&quot;:[[&quot;코드&quot;,&quot;AlbumScreen.kt&quot;],[&quot;빌드&quot;,&quot;app-debug.apk&quot;],[&quot;실행&quot;,&quot;MainActivity&quot;],[&quot;화면&quot;,&quot;파란 오후&quot;]]}" aria-label="Run을 누르면 기기에서 앱이 열리기까지">
+<div class="stage3d" aria-hidden="true"><img alt="" loading="lazy" width="900" height="660" src="assets/steps/3.webp"><canvas width="900" height="660"></canvas></div>
+<ol class="trace"><li><b>AlbumScreen.kt</b><span>Android Studio에서 화면을 설명하는 Kotlin 코드를 엽니다.</span></li><li><b>Gradle</b><span>빌드 도구가 코드와 이미지 등을 모아 설치할 앱을 만듭니다.</span></li><li><b>Android 기기</b><span>Android Studio가 앱을 설치하고 실행합니다. 가상 기기도 같은 역할을 합니다.</span></li><li><b>AlbumScreen()</b><span>앱이 화면을 구성하는 함수를 부르면 음반명과 가격 칸이 보입니다.</span></li></ol></figure></section>
+<section class="syntax" id="syntax-3"><h4>Kotlin 파일에서 음반명 두 줄 읽기</h4><div class="sample"><div class="sample-title">Kotlin 읽기 예시</div><pre><code><mark data-hop="0"><span class="comment">// [1] 음반명</span></mark>
+<span class="keyword">const</span> <span class="keyword">val</span> <mark data-hop="2">ALBUM_TITLE</mark> = <mark data-hop="1"><span class="literal">&quot;파란 오후&quot;</span></mark></code></pre><div class="readouts"><p><b>1</b><span>주석은 사람이 읽습니다. 실행할 작업은 없습니다.</span></p><p><b>2</b><span>따옴표 사이의 글자를 하나의 값으로 묶습니다.</span></p><p><b>3</b><span>이 값을 쓸 때마다 ALBUM_TITLE이라는 이름으로 찾습니다.</span></p></div></div><dl class="pieces"><dt><code>//</code></dt><dd>여기서부터 줄 끝까지는 사람에게 설명하는 주석입니다. 앱을 만들 때 이 부분은 건너뜁니다.</dd><dt><code>[1]</code></dt><dd>주석에 붙인 번호입니다. 수업에서 코드를 쉽게 찾으려고 붙였습니다.</dd><dt><code>const val</code></dt><dd>미리 정해 두고 앱이 실행되는 동안 바꾸지 않을 값에 이름을 붙입니다.</dd><dt><code>ALBUM_TITLE</code></dt><dd>음반명을 가리키는 이름입니다. 밑줄로 두 영어 단어를 이었습니다.</dd></dl><p class="meaning"><code>AlbumScreen.kt</code> 끝의 <code>.kt</code>는 Kotlin으로 쓴 코드라는 뜻입니다. 여기서 첫 줄은 음반명 자리라고 알려 주고, 다음 줄은 음반명을 ‘파란 오후’로 정합니다.</p></section>
 <dl class="tracks"><dt>기본반</dt><dd>준비된 프로젝트를 열고 기기에서 ‘파란 오후’를 확인한다.</dd>
 <dt>심화반</dt><dd>화면에 표시하는 값과 가격을 판정하는 함수의 위치를 구분한다.</dd></dl>
 
 <section class="unit">
 <h4>준비된 AlbumLab 프로젝트 열기</h4>
-<p>강사가 수업 전에 아래 저장소에서 프로젝트를 준비합니다. 실습 PC에는 C:/Lab/AlbumLab 폴더가 있습니다.</p>
-<pre><code>https:<span class="comment">//github.com/zeusk302-png/mobile-app-lab.git</span></code></pre>
+<p>실습 PC에서 강사가 미리 준비한 프로젝트를 엽니다. 예를 들어 C:/Lab/AlbumLab 안에 다음과 같은 파일과 폴더가 보입니다.</p>
+<pre><code>AlbumLab/
+  settings.gradle.kts
+  app/
+    src/main/java/kr/albumlab/
+      MainActivity.kt
+      AlbumScreen.kt
+  exercises/</code></pre>
 <ol><li>Android Studio의 Open에서 AlbumLab 폴더를 엽니다.</li><li>settings.gradle.kts와 app 폴더가 나란히 보이는 위치입니다.</li><li>Gradle 동기화가 끝나면 도구 모음에서 실행할 기기를 확인합니다.</li></ol>
 <p class="explain">실행 기기 목록이 비어 있으면 강사와 함께 실습용 가상 기기가 준비됐는지 또는 연결한 기기를 PC가 인식했는지 확인합니다.</p>
 </section><section class="unit">
@@ -108,11 +137,18 @@
 
 <span class="keyword">const</span> <span class="keyword">val</span> ALBUM_TITLE = <span class="literal">&quot;파란 오후&quot;</span></code></pre>
 <ol><li>도구 모음에서 app과 실습 기기를 고른 다음 Run을 누릅니다.</li><li>Shift를 두 번 눌러 AlbumScreen.kt를 검색하고 app/src/main 아래 파일을 엽니다.</li><li>Ctrl+F로 ALBUM_TITLE을 찾고 큰따옴표 안의 글자와 기기의 제목을 비교합니다.</li></ol>
-<p class="explain">ALBUM_TITLE은 음반명에 붙인 이름입니다. 화면에서 Text가 그 값을 읽어 ‘파란 오후’를 보여 줍니다.</p>
+<p class="explain">MainActivity.kt가 위쪽의 ‘음반 등록’을 그린 뒤 AlbumScreen()을 부릅니다. 그 안의 Text가 ALBUM_TITLE을 읽어 ‘파란 오후’를 보여 줍니다.</p>
 </section>
+
+<section class="case" id="case-3"><h4>이름이 같은 AlbumScreen.kt가 세 개 보이는 이유</h4><p>이 프로젝트의 설정 파일에는 <code>include(&quot;:app&quot;)</code>이 있습니다. Gradle이 앱을 만들 때 쓰는 코드는 <code>app</code> 폴더에 모여 있습니다.</p><dl class="pieces"><dt><code>app/src/main</code></dt><dd>이 경로 아래의 파일이 실행할 앱에 들어갑니다. 첫 수업의 음반명은 ‘파란 오후’입니다.</dd><dt><code>exercises/day3-button</code></dt><dd>버튼을 살펴볼 때 쓰는 연습용 사본입니다. 여기서 음반명을 바꿔도 실행할 앱에는 반영되지 않습니다.</dd><dt><code>exercises/day4-bug</code></dt><dd>오류를 다시 보여 주려고 보관한 또 다른 사본입니다. 세 파일의 이름이 같아도 각자 다른 폴더에 있습니다.</dd></dl><p class="meaning">저장한 제목과 기기의 제목이 계속 다르다면 열린 파일의 경로가 첫 단서입니다. 파일 이름만으로는 어떤 사본을 편집했는지 알 수 없습니다.</p></section>
 </article><article id="block-4">
-<div class="overline">4교시　 21:00~21:50</div>
+<div class="overline"><span>1일차 4교시　 21:00~21:50</span><a href="present.html?day=1#visual-4">원리 그림 크게 보기 ↗</a></div>
 <h3>저장과 재실행</h3><p>코드에 적힌 음반명을 ‘우리의 오후’로 바꿉니다. 저장한 파일을 다시 열고 실행하면 수정이 남아 있는지 확인할 수 있습니다.</p>
+<section class="principle" id="principle-4">
+<h4>이름으로 값을 찾아 화면에 그리는 과정</h4><figure class="motion" id="motion-4" data-scene="{&quot;n&quot;:4,&quot;kind&quot;:&quot;phone&quot;,&quot;steps&quot;:[[&quot;999&quot;,&quot;&quot;,&quot;수정 전&quot;,&quot;파란 오후&quot;],[&quot;999&quot;,&quot;&quot;,&quot;저장한 값&quot;,&quot;우리의 오후&quot;],[&quot;999&quot;,&quot;&quot;,&quot;다시 실행&quot;,&quot;우리의 오후&quot;]]}" aria-label="이름으로 값을 찾아 화면에 그리는 과정">
+<div class="stage3d" aria-hidden="true"><img alt="" loading="lazy" width="900" height="660" src="assets/steps/4.webp"><canvas width="900" height="660"></canvas></div>
+<ol class="trace"><li><b>ALBUM_TITLE</b><span>수정하기 전, 이 이름에 붙은 값은 ‘파란 오후’입니다.</span></li><li><b>&quot;우리의 오후&quot;</b><span>큰따옴표 안을 고쳐 저장합니다. 기기에는 아직 이전 앱이 보입니다.</span></li><li><b>Text(text = ALBUM_TITLE)</b><span>수정한 앱을 다시 실행하면 Text가 새 값을 읽어 제목을 그립니다.</span></li></ol></figure></section>
+<section class="syntax" id="syntax-4"><h4>제목을 바꿀 때 큰따옴표를 남기는 이유</h4><div class="sample"><div class="sample-title">Kotlin 읽기 예시</div><pre><code><mark data-hop="2"><span class="keyword">const</span> <span class="keyword">val</span></mark> <mark data-hop="1">ALBUM_TITLE</mark> = <mark data-hop="0"><span class="literal">&quot;우리의 오후&quot;</span></mark></code></pre><div class="readouts"><p><b>1</b><span>오른쪽 값에 제목과 가운데 공백이 함께 들어갑니다.</span></p><p><b>2</b><span>앱을 다시 빌드하면 이 이름이 새 제목을 가리킵니다.</span></p><p><b>3</b><span>실행 중에는 여기에 다른 제목을 대입할 수 없습니다.</span></p></div></div><dl class="pieces"><dt><code>ALBUM_TITLE</code></dt><dd>다른 줄에서도 이 이름으로 음반명을 찾습니다. 대문자와 밑줄도 이름의 일부입니다.</dd><dt><code>=</code></dt><dd>오른쪽에 적은 값을 왼쪽 이름에 처음으로 넣습니다.</dd><dt><code>&quot;우리의 오후&quot;</code></dt><dd>큰따옴표 한 쌍은 글자의 시작과 끝을 표시합니다. 안쪽 띄어쓰기는 제목에 들어가고, 따옴표 자체는 화면에 나오지 않습니다.</dd></dl><p class="meaning">앞으로 코드에서 <code>ALBUM_TITLE</code>을 만나면 ‘우리의 오후’라는 글자를 가져다 씁니다.</p></section>
 <dl class="tracks"><dt>기본반</dt><dd>음반명을 바꾸고 프로젝트를 다시 열어 같은 제목이 보이는지 확인한다.</dd>
 <dt>심화반</dt><dd>제목 변경 후에도 빈칸과 999원, 1,000원의 판정이 이전과 같은지 확인한다.</dd></dl>
 
@@ -133,22 +169,32 @@
 <ol><li>File 메뉴의 Close Project로 프로젝트를 닫습니다.</li><li>AlbumLab을 다시 열어 ALBUM_TITLE이 ‘우리의 오후’인지 확인합니다.</li><li>앱을 실행하고 판매 가격에 1000을 넣은 다음 등록을 누릅니다.</li></ol>
 <p class="explain">음반명은 바뀌었지만 가격을 비교하는 코드는 그대로입니다. 1,000원이 거절되는 문제는 다음 수업에서 고칩니다.</p>
 </section>
+
+<section class="case" id="case-4"><h4>화면에 ‘ALBUM_TITLE’이 영어 그대로 뜬다면?</h4><p>음반명에 ‘우리의 오후’를 저장해도, 화면에 표시하는 줄에서 따옴표 한 쌍이 생기면 다른 글자가 보입니다.</p><dl class="pieces"><dt><code>ALBUM_TITLE</code></dt><dd>따옴표가 없으면 Kotlin은 이 이름에 어떤 값이 들어 있는지 찾습니다. 지금은 ‘우리의 오후’입니다.</dd><dt><code>&quot;ALBUM_TITLE&quot;</code></dt><dd>따옴표 안의 글자를 그대로 씁니다. 화면에도 밑줄까지 포함한 ‘ALBUM_TITLE’이 보입니다.</dd><dt><code>&quot;우리의 오후&quot;</code></dt><dd>이 글자를 화면에 직접 적어도 오늘은 같은 제목이 보입니다. 나중에 음반명 상수만 새로 바꾸면 이 줄에는 이전 제목이 남습니다.</dd></dl><p class="meaning">제목을 정하는 줄에만 실제 음반명을 한 번 적고, 화면에서는 <code>Text</code>가 그 이름을 읽게 두면 다음 음반도 한 곳에서 바꿀 수 있습니다.</p></section>
 </article></div>
 </div></section><section class="day wrap" id="day-2">
 <div class="hero">
 <div class="intro"><div class="date">2일차　 /　 1월 12일(화)　 18:00~22:00</div>
 <h2 class="headline">1,000원을 포함하는<br>Kotlin 비교식</h2>
-<p class="brief">처음 입력 칸에 보이는 숫자와 최저가를 구분합니다. 비교식에 등호를 더하고 정확히 1,000원이 통과하는지 확인합니다.</p></div>
+<p class="brief">처음 입력 칸에 보이는 숫자와 최저가를 구분합니다. 비교식에 등호를 더하고 정확히 1,000원이 통과하는지 확인합니다.</p>
+<p class="plan">문자열과 정수 · 함수 · 비교 연산 · 조건문</p></div>
 <figure class="rule"><figcaption>최저가가 1,000원일 때</figcaption><pre><code><span class="number">1000</span> &gt;  <span class="number">1000</span>     <span class="comment">// false</span>
 <span class="number">1000</span> &gt;= <span class="number">1000</span>     <span class="comment">// true</span></code></pre></figure>
 </div>
 <div class="sectionhead"><h2>2일차 수업</h2><a href="present.html?day=2">강사용 발표 화면 ↗</a></div>
 <div class="path">
 <aside><div class="sticky"><nav aria-label="2일차 교시"><a href="#block-5"><span>01</span><b>숫자와 글자</b><small>18:00~18:50</small></a><a href="#block-6"><span>02</span><b>시작값 변경</b><small>19:00~19:50</small></a><a href="#block-7"><span>03</span><b>경계와 비교식</b><small>20:00~20:50</small></a><a href="#block-8"><span>04</span><b>조건 수정</b><small>21:00~21:50</small></a></nav>
-<p>매시 50분 수업 후 10분간 쉽니다. 마지막 10분은 작업한 파일과 자리를 정리합니다.</p></div></aside>
+<p>매시 정각부터 50분 수업합니다. 21시 50분에는 작업을 저장하고 자리를 정리합니다.</p></div></aside>
 <div class="lessons"><article id="block-5">
-<div class="overline">1교시　 18:00~18:50</div>
+<div class="overline"><span>2일차 1교시　 18:00~18:50</span><a href="present.html?day=2#visual-5">원리 그림 크게 보기 ↗</a></div>
 <h3>숫자와 글자</h3><p>Kotlin에서 val로 선언한 이름에는 값을 다시 대입할 수 없습니다. 반면 var로 선언한 변수에는 사용자가 입력을 바꿀 때마다 새로운 값을 넣을 수 있습니다.</p>
+<section class="principle" id="principle-5">
+<h4>같은 + 기호가 계산도 하고 글자도 잇는 이유</h4><figure class="motion" id="motion-5" data-scene="{&quot;n&quot;:5,&quot;kind&quot;:&quot;store&quot;,&quot;steps&quot;:[[&quot;Int&quot;,&quot;999&quot;,&quot;+&quot;,&quot;1&quot;,&quot;1000&quot;,&quot;정수 덧셈&quot;],[&quot;String&quot;,&quot;\&quot;999\&quot;&quot;,&quot;+&quot;,&quot;\&quot;1\&quot;&quot;,&quot;\&quot;9991\&quot;&quot;,&quot;문자열 연결&quot;],[&quot;Int&quot;,&quot;999&quot;,&quot;+&quot;,&quot;1&quot;,&quot;1000&quot;,&quot;정수 변환 후 덧셈&quot;]]}" aria-label="같은 + 기호가 계산도 하고 글자도 잇는 이유">
+<div class="stage3d" aria-hidden="true"><img alt="" loading="lazy" width="900" height="660" src="assets/steps/5.webp"><canvas width="900" height="660"></canvas></div>
+<ol class="trace"><li><b>999 + 1</b><span>따옴표가 없는 두 정수입니다. 999에 1을 더합니다.</span></li><li><b>&quot;999&quot; + &quot;1&quot;</b><span>따옴표 안의 글자들을 차례대로 이어 붙입니다. 결과는 네 글자입니다.</span></li><li><b>&quot;999&quot;.toInt() + 1</b><span>숫자로 바꿀 수 있는 글자입니다. 먼저 정수로 바꾸면 다시 덧셈이 됩니다.</span></li></ol></figure></section>
+<section class="syntax" id="syntax-5"><h4>값의 종류와 바꿀 수 있는지를 따로 읽기</h4><div class="sample"><div class="sample-title">Kotlin 읽기 예시</div><pre><code><mark data-hop="0"><span class="keyword">val</span> amount: Int = <span class="number">999</span></mark>
+<mark data-hop="1"><span class="keyword">var</span> input: String = <span class="literal">&quot;999&quot;</span></mark>
+<mark data-hop="2">input = <span class="literal">&quot;1000&quot;</span></mark></code></pre><div class="readouts"><p><b>1</b><span>amount에 정수 999가 들어갑니다.</span></p><p><b>2</b><span>input에는 세 글자 &quot;999&quot;가 들어갑니다.</span></p><p><b>3</b><span>input만 &quot;1000&quot;으로 바뀝니다. amount는 여전히 999입니다.</span></p></div></div><dl class="pieces"><dt><code>val</code></dt><dd>처음 값을 넣은 뒤에는 이 이름에 다른 값을 다시 넣을 수 없습니다.</dd><dt><code>var</code></dt><dd>나중에 새 값을 넣을 수 있습니다. 세 번째 줄처럼 이미 만든 이름을 다시 씁니다.</dd><dt><code>: Int</code></dt><dd>콜론 뒤에 값의 종류를 적습니다. <code>Int</code>는 999처럼 소수점이 없는 정수를 담습니다.</dd><dt><code>: String</code></dt><dd><code>String</code>은 글자를 이어 놓은 문자열입니다. 큰따옴표로 감싼 <code>&quot;999&quot;</code>도 글자 세 개입니다.</dd></dl><p class="meaning">이 예에서 <code>amount</code>는 계속 숫자 999입니다. <code>input</code>에 담긴 글자만 ‘999’에서 ‘1000’으로 바뀝니다.</p></section>
 <dl class="tracks"><dt>기본반</dt><dd>숫자 999와 문자열 &quot;999&quot;를 구분하고 두 상수의 역할을 이해한다.</dd>
 <dt>심화반</dt><dd>입력 칸의 문자열이 가격 비교에 쓸 정수로 바뀌는 과정을 추적한다.</dd></dl>
 
@@ -167,9 +213,17 @@
 <ol><li>MIN_PRICE는 가격을 허용할 때 쓰는 최저가입니다.</li><li>SAMPLE_PRICE는 앱을 처음 열 때 입력 칸을 채울 값입니다.</li><li>SAMPLE_PRICE.toString()으로 숫자 999를 글자 &quot;999&quot;로 바꿔 input에 넣습니다.</li></ol>
 <p class="explain">판매자가 입력 칸을 지우면 input이 바뀝니다. 시작값을 정한 SAMPLE_PRICE는 999로 남습니다.</p>
 </section>
+
+<section class="case" id="case-5"><h4>입력한 ‘00999’에서 앞의 0 두 개는 어디로 갈까?</h4><p>가격 칸에는 다섯 글자가 보이는데, 최저가와 비교할 때는 999원으로 계산합니다. 같은 입력을 세 줄에서 서로 다르게 씁니다.</p><dl class="pieces"><dt><code>input</code></dt><dd>판매자가 입력한 다섯 글자 <code>&quot;00999&quot;</code>를 그대로 들고 있습니다. 입력 칸은 이 값을 보여 줍니다.</dd><dt><code>raw</code></dt><dd>앞뒤 공백을 제거해도 0은 남습니다. 여전히 다섯 글자이며 모두 숫자입니다.</dd><dt><code>price</code></dt><dd><code>toIntOrNull()</code>로 정수를 얻으면 값은 <code>999</code>입니다. 가격 조건을 검사할 때는 맨 앞에 0을 몇 개 썼는지 구별할 수 없습니다.</dd></dl><p class="meaning">변환해서 얻은 정수는 <code>price</code>에 따로 담깁니다. 등록을 누른 뒤에도 입력 칸에는 ‘00999’가 남고, 아래에는 최저가 미달 안내가 보입니다.</p></section>
 </article><article id="block-6">
-<div class="overline">2교시　 19:00~19:50</div>
+<div class="overline"><span>2일차 2교시　 19:00~19:50</span><a href="present.html?day=2#visual-6">원리 그림 크게 보기 ↗</a></div>
 <h3>시작값 변경</h3><p>기기의 입력 칸을 바꾸면 현재 금액만 달라집니다. 새로 실행할 때 보일 금액을 바꾸려면 Android Studio에서 SAMPLE_PRICE를 수정합니다.</p>
+<section class="principle" id="principle-6">
+<h4>처음 보여 줄 값과 지금 입력한 값은 어디에 남을까?</h4><figure class="motion" id="motion-6" data-scene="{&quot;n&quot;:6,&quot;kind&quot;:&quot;memory&quot;,&quot;steps&quot;:[&quot;\&quot;1000\&quot;&quot;,&quot;\&quot;1001\&quot;&quot;,&quot;1001&quot;]}" aria-label="처음 보여 줄 값과 지금 입력한 값은 어디에 남을까?">
+<div class="stage3d" aria-hidden="true"><img alt="" loading="lazy" width="900" height="660" src="assets/steps/6.webp"><canvas width="900" height="660"></canvas></div>
+<ol class="trace"><li><b>SAMPLE_PRICE = 1000</b><span>처음 쓸 정숫값을 정합니다. 앱을 새로 시작할 때 입력 칸에는 글자로 옮깁니다.</span></li><li><b>input = newInput</b><span>판매자가 1001을 입력합니다. 시작값은 그대로이고 현재 입력만 달라집니다.</span></li><li><b>registrationMessage(input)</b><span>버튼을 누르면 지금 입력한 1001을 검사합니다. 시작값 1000은 검사에 쓰이지 않습니다.</span></li></ol></figure></section>
+<section class="syntax" id="syntax-6"><h4>등호 한 개와 두 개의 차이</h4><div class="sample"><div class="sample-title">Kotlin 읽기 예시</div><pre><code><mark data-hop="1"><span class="keyword">val</span> start</mark> = <mark data-hop="0">SAMPLE_PRICE.toString()</mark>
+<mark data-hop="3"><span class="keyword">val</span> same</mark> = <mark data-hop="2">start == <span class="literal">&quot;1000&quot;</span></mark></code></pre><div class="readouts"><p><b>1</b><span>정수 1000을 글자 &quot;1000&quot;으로 바꿉니다.</span></p><p><b>2</b><span>start가 가리키는 값은 &quot;1000&quot;입니다.</span></p><p><b>3</b><span>&quot;1000&quot;과 &quot;1000&quot;이 같으므로 비교 결과는 true입니다.</span></p><p><b>4</b><span>비교한 답을 same에 넣습니다. 값은 true입니다.</span></p></div></div><dl class="pieces"><dt><code>SAMPLE_PRICE</code></dt><dd>첫 화면에 쓸 숫자입니다. 이 예에서는 시작값을 1000으로 바꾼 뒤입니다.</dd><dt><code>.toString()</code></dt><dd>점 앞에 있는 숫자를 글자로 바꿉니다. 빈 괄호는 이때 따로 건넬 값이 없다는 뜻입니다.</dd><dt><code>=</code></dt><dd>오른쪽 계산을 마친 뒤 그 결과에 왼쪽 이름을 붙입니다.</dd><dt><code>==</code></dt><dd>양쪽 값이 같은지 묻습니다. 답은 참을 뜻하는 <code>true</code> 또는 거짓을 뜻하는 <code>false</code>입니다.</dd></dl><p class="meaning">시작 금액을 글자로 바꿔 <code>start</code>라고 부릅니다. 그 글자가 ‘1000’과 같으니 <code>same</code>에 들어가는 답은 참입니다.</p></section>
 <dl class="tracks"><dt>기본반</dt><dd>시작값을 1000으로 바꾸고 앱을 다시 실행해 첫 화면을 확인한다.</dd>
 <dt>심화반</dt><dd>같은 값을 직접 입력했을 때와 처음부터 표시했을 때의 판정을 비교한다.</dd></dl>
 
@@ -183,13 +237,22 @@
 </section><section class="unit">
 <h4>기기에서 1원 차이 비교</h4>
 <p>실행 중인 앱의 입력 칸을 바꾸면 같은 코드에 서로 다른 가격을 곧바로 시험할 수 있습니다.</p>
-<div class="shots"><figure><img loading="lazy" src="assets/00_1000.png" width="720" height="1520" alt="1,000원 입력 앱 화면"><figcaption>1,000원 입력</figcaption></figure><figure><img loading="lazy" src="assets/00_1001.png" width="720" height="1520" alt="1,001원 입력 앱 화면"><figcaption>1,001원 입력</figcaption></figure></div>
+<table><thead><tr><th>입력</th><th>실제 결과</th></tr></thead><tbody><tr><td>1000</td><td>가격 조건을 확인하세요</td></tr><tr><td>1001</td><td>등록 가능</td></tr></tbody></table>
 <ol><li>1001을 입력한 뒤 등록을 누르면 ‘등록 가능’이 보입니다.</li><li>1000으로 바꾸고 다시 누르면 가격 조건을 확인하라는 안내가 나옵니다.</li><li>Android Studio에서 checkPrice를 검색해 비교하는 줄을 찾습니다.</li></ol>
 <p class="explain">판매 가격과 최저가를 비교하는 checkPrice에서 두 금액의 결과가 갈립니다.</p>
 </section>
+
+<section class="case" id="case-6"><h4>똑같은 1000을 굳이 두 이름으로 두는 이유</h4><p>음반 가게에서 ‘첫 화면에는 계속 1,000원을 보여 주고, 다음 달부터 최저가만 1,500원으로 올려 주세요’라고 요청했다고 가정합니다.</p><dl class="pieces"><dt>현재 코드</dt><dd><code>SAMPLE_PRICE</code>와 <code>MIN_PRICE</code>에 각각 <code>1000</code>을 적었습니다. 두 숫자를 따로 바꿀 수 있습니다.</dd><dt>최저가만 변경</dt><dd><code>MIN_PRICE</code>만 <code>1500</code>으로 바꾸면 처음 표시되는 금액은 1,000원입니다. 그 금액으로 등록하면 거절됩니다.</dd><dt>두 값을 연결한 경우</dt><dd>만약 <code>SAMPLE_PRICE = MIN_PRICE</code>라고 썼다면 새로 빌드한 앱의 첫 금액도 1,500원이 됩니다. 가게가 요청한 첫 화면과 달라집니다.</dd></dl><p class="meaning">‘앞으로도 두 금액이 항상 함께 바뀔까?’라는 질문으로 설계가 달라집니다. 첫 입력값과 판매 기준을 따로 정할 수 있어야 한다면 두 이름에 각각 값을 두는 편이 맞습니다.</p></section>
 </article><article id="block-7">
-<div class="overline">3교시　 20:00~20:50</div>
+<div class="overline"><span>2일차 3교시　 20:00~20:50</span><a href="present.html?day=2#visual-7">원리 그림 크게 보기 ↗</a></div>
 <h3>경계와 비교식</h3><p>두 수가 같을 때 ‘크다’와 ‘크거나 같다’의 차이가 드러납니다. 최저가가 1,000원이라면 두 조건의 답이 달라지는 지점도 1,000원입니다.</p>
+<section class="principle" id="principle-7">
+<h4>등호 하나가 바꾸는 참과 거짓</h4><figure class="motion" id="motion-7" data-scene="{&quot;n&quot;:7,&quot;kind&quot;:&quot;compare&quot;,&quot;rules&quot;:[&quot;price &gt; 1000&quot;,&quot;price &gt;= 1000&quot;,[999,1000,1001],&quot;gt&quot;,&quot;ge&quot;],&quot;steps&quot;:[999,1000,1001]}" aria-label="등호 하나가 바꾸는 참과 거짓">
+<div class="stage3d" aria-hidden="true"><img alt="" loading="lazy" width="900" height="660" src="assets/steps/7.webp"><canvas width="900" height="660"></canvas></div>
+<ol class="trace"><li><b>999 &gt; 1000</b><span>999는 1000보다 작습니다. 두 식의 답은 모두 false입니다.</span></li><li><b>1000 &gt;= 1000</b><span>1000은 1000과 같습니다. 아래 식에서만 true가 나옵니다.</span></li><li><b>1001 &gt;= 1000</b><span>1001은 1000보다 큽니다. 두 식의 답은 모두 true입니다.</span></li></ol></figure></section>
+<section class="syntax" id="syntax-7"><h4>함수가 받는 값과 돌려주는 답</h4><div class="sample"><div class="sample-title">Kotlin 읽기 예시</div><pre><code><span class="keyword">fun</span> <mark data-hop="0">checkPrice</mark>(<mark data-hop="1">price: Int</mark>): Boolean {
+    <mark data-hop="3"><span class="keyword">return</span></mark> <mark data-hop="2">price &gt; MIN_PRICE</mark>
+}</code></pre><div class="readouts"><p><b>1</b><span>다른 줄에서 checkPrice(1000)을 호출합니다.</span></p><p><b>2</b><span>건네받은 정수 1000을 함수 안에서 price라고 부릅니다.</span></p><p><b>3</b><span>1000 &gt; 1000을 계산합니다. 두 수가 같으므로 결과는 false입니다.</span></p><p><b>4</b><span>호출한 자리로 false가 돌아갑니다. if가 이 답을 사용합니다.</span></p></div></div><dl class="pieces"><dt><code>fun checkPrice</code></dt><dd>할 일을 코드로 묶어 이름을 붙인 것이 함수입니다. <code>fun</code> 뒤에 이름을 적고 중괄호 안에 할 일을 적습니다.</dd><dt><code>(price: Int)</code></dt><dd>함수에 정수 하나를 건넵니다. 이 함수 안에서는 그 정수를 <code>price</code>라고 부릅니다.</dd><dt><code>: Boolean</code></dt><dd>닫는 괄호 뒤에는 돌려줄 값의 종류가 옵니다. <code>Boolean</code>의 답은 참 또는 거짓입니다.</dd><dt><code>return</code></dt><dd>뒤의 식을 계산해 함수를 부른 곳에 답을 돌려줍니다. 여기서 <code>&gt;</code>는 왼쪽이 오른쪽보다 큰지 묻습니다.</dd></dl><p class="meaning"><code>checkPrice(1000)</code>이라고 부르면 <code>price</code> 자리에 1000이 들어갑니다. 1000은 최저가 1000보다 크지 않으므로 이 함수의 답은 거짓입니다.</p></section>
 <dl class="tracks"><dt>기본반</dt><dd>비교식에서 &gt;와 &gt;=가 각각 뜻하는 조건을 읽는다.</dd>
 <dt>심화반</dt><dd>checkPrice의 입력값과 반환값을 따라가며 if가 선택하는 문구를 확인한다.</dd></dl>
 
@@ -208,9 +271,18 @@
 <ol><li>checkPrice(1000)을 호출하면 함수 안의 price는 1000입니다.</li><li>MIN_PRICE도 1000이므로 return 뒤의 식은 1000 &gt; 1000이 됩니다.</li><li>이 식은 거짓이므로 함수는 false를 돌려줍니다.</li></ol>
 <p class="explain">checkPrice는 가격 조건이 맞는지를 판단합니다. registrationMessage는 그 답에 따라 화면에 보일 문구를 고릅니다.</p>
 </section>
+
+<section class="case" id="case-7"><h4>30명까지 받는 공연은 30명일 때 입장할 수 있을까?</h4><p>같은 ‘30명까지’도 어느 순간의 인원을 세느냐에 따라 비교 기호가 달라집니다. 한 사람이 추가로 입장하려는 상황입니다.</p><dl class="pieces"><dt>입장 전 29명</dt><dd>지금 인원을 <code>count</code>라고 하면 <code>count &lt; 30</code>은 참입니다. 한 명이 들어오면 정확히 30명이 됩니다.</dd><dt>입장 전 30명</dt><dd><code>count &lt; 30</code>은 거짓입니다. 여기서 한 명 더 들이면 31명이 되어 정원을 넘습니다.</dd><dt>입장 후 예상 인원</dt><dd>새로 올 사람까지 더한 <code>count + 1 &lt;= 30</code>으로 써도 앞의 두 상황에서 같은 답을 얻습니다.</dd></dl><p class="meaning">음반 앱의 <code>price</code>는 판매자가 정한 최종 금액입니다. 등록할 때 1원을 더하는 단계가 없으니 입력한 가격 그대로 최저가와 비교합니다.</p></section>
 </article><article id="block-8">
-<div class="overline">4교시　 21:00~21:50</div>
+<div class="overline"><span>2일차 4교시　 21:00~21:50</span><a href="present.html?day=2#visual-8">원리 그림 크게 보기 ↗</a></div>
 <h3>조건 수정</h3><p>가격과 기준이 같을 때도 참을 돌려주도록 checkPrice를 고칩니다. 다른 입력이 계속 올바르게 동작하는지도 함께 확인합니다.</p>
+<section class="principle" id="principle-8">
+<h4>if는 두 문구 중 하나를 어떻게 고를까?</h4><figure class="motion" id="motion-8" data-scene="{&quot;n&quot;:8,&quot;kind&quot;:&quot;branch&quot;,&quot;rules&quot;:[&quot;price &gt;= 1000&quot;,&quot;등록 가능&quot;,&quot;가격 조건을 확인하세요&quot;],&quot;steps&quot;:[[&quot;999&quot;,false],[&quot;1000&quot;,true],[&quot;1001&quot;,true]]}" aria-label="if는 두 문구 중 하나를 어떻게 고를까?">
+<div class="stage3d" aria-hidden="true"><img alt="" loading="lazy" width="900" height="660" src="assets/steps/8.webp"><canvas width="900" height="660"></canvas></div>
+<ol class="trace"><li><b>checkPrice(999)</b><span>고친 식에 대입하면 999 &gt;= 1000은 거짓입니다. else 쪽 문구를 돌려줍니다.</span></li><li><b>checkPrice(1000)</b><span>1000 &gt;= 1000은 참입니다. 첫 번째 문구를 돌려줍니다.</span></li><li><b>checkPrice(1001)</b><span>1001도 조건을 만족합니다. 참일 때의 같은 문구가 돌아옵니다.</span></li></ol></figure></section>
+<section class="syntax" id="syntax-8"><h4>조건에 맞는 문구 하나를 고르는 if</h4><div class="sample"><div class="sample-title">Kotlin 읽기 예시</div><pre><code><span class="keyword">val</span> ok = <mark data-hop="0"><span class="number">1000</span> &gt;= MIN_PRICE</mark>
+<mark data-hop="3"><span class="keyword">val</span> message</mark> = <mark data-hop="1"><span class="keyword">if</span> (ok)</mark> <mark data-hop="2"><span class="literal">&quot;등록 가능&quot;</span></mark>
+              <span class="keyword">else</span> <span class="literal">&quot;가격 조건을 확인하세요&quot;</span></code></pre><div class="readouts"><p><b>1</b><span>1000은 1000과 같으므로 비교 결과는 true입니다.</span></p><p><b>2</b><span>ok가 true이므로 첫 번째 문구로 갑니다.</span></p><p><b>3</b><span>이 문구가 선택됩니다. else 쪽은 건너뜁니다.</span></p><p><b>4</b><span>message에 &quot;등록 가능&quot;이 들어갑니다.</span></p></div></div><dl class="pieces"><dt><code>&gt;=</code></dt><dd>왼쪽 수가 오른쪽 수보다 크거나 같으면 참입니다. 키보드에서 <code>&gt;</code>와 <code>=</code>를 이 순서로 붙여 씁니다.</dd><dt><code>if (ok)</code></dt><dd>괄호 안의 답이 참이면 바로 뒤의 ‘등록 가능’을 고릅니다.</dd><dt><code>else</code></dt><dd>괄호 안의 답이 거짓일 때 고를 문구가 뒤에 옵니다.</dd><dt><code>message</code></dt><dd>두 문구 중에서 고른 하나를 이 이름으로 사용합니다.</dd></dl><p class="meaning">비교와 문구 선택을 세 줄로 줄인 예입니다. 1000은 최저가와 같아 <code>ok</code>가 참이 되고, <code>message</code>에는 ‘등록 가능’이 들어갑니다.</p></section>
 <dl class="tracks"><dt>기본반</dt><dd>비교 기호를 고치고 999, 1000, 1001을 확인한다.</dd>
 <dt>심화반</dt><dd>비교식의 결과가 실제 안내 문구로 이어지는 과정을 코드에서 추적한다.</dd></dl>
 
@@ -233,12 +305,15 @@
 <ol><li>999는 checkPrice가 거짓을 돌려주므로 else 쪽의 안내를 표시합니다.</li><li>1000은 참이므로 SUCCESS_MESSAGE에 담긴 ‘등록 가능’을 표시합니다.</li><li>입력 칸을 비우고 등록을 누르면 ‘가격을 입력하세요’가 보입니다.</li></ol>
 <p class="explain">빈칸은 정수로 바꿀 값이 없으므로 checkPrice를 호출하기 전에 입력 안내를 돌려줍니다.</p>
 </section>
+
+<section class="case" id="case-8"><h4>1,000원을 허용하면 다 고친 걸까?</h4><p>세 비교식 모두 두 수가 같으면 참입니다. 999원과 1,001원에서 어느 쪽이 통과하는지 보면 식이 읽힙니다.</p><dl class="pieces"><dt><code>price == MIN_PRICE</code></dt><dd><code>==</code>는 두 값이 같은지만 묻습니다. 1,001원도 최저가와 다르다는 이유로 거절합니다.</dd><dt><code>MIN_PRICE &gt;= price</code></dt><dd>최저가가 입력한 금액보다 크거나 같은지 묻습니다. 999원을 허용하고 1,001원을 거절하므로 가격의 상한을 만든 셈입니다.</dd><dt><code>price &gt;= MIN_PRICE</code></dt><dd>입력한 금액이 최저가보다 크거나 같은지 묻습니다. 999원은 거절하고 1,001원은 허용합니다.</dd></dl><p class="meaning">999원에서 통과하면 비교 방향이 뒤집힌 셈입니다. 양쪽 모두 거절된다면 ‘같다’만 검사하는 식을 의심할 수 있습니다.</p></section>
 </article></div>
 </div></section><section class="day wrap" id="day-3">
 <div class="hero">
 <div class="intro"><div class="date">3일차　 /　 1월 13일(수)　 18:00~22:00</div>
 <h2 class="headline">등록 버튼과<br>화면을 연결하는 코드</h2>
-<p class="brief">Jetpack Compose로 음반명과 버튼을 표시하는 코드를 살펴봅니다. 제목 크기와 성공 문구를 바꾼 뒤 입력을 고칠 때 화면이 어떻게 달라지는지 확인합니다.</p></div>
+<p class="brief">Jetpack Compose로 음반명과 버튼을 표시하는 코드를 살펴봅니다. 제목 크기와 성공 문구를 바꾼 뒤 입력을 고칠 때 화면이 어떻게 달라지는지 확인합니다.</p>
+<p class="plan">화면 요소 · 상태 · 입력과 클릭 이벤트</p></div>
 <figure class="rule"><figcaption>등록 버튼을 눌렀을 때</figcaption><pre><code>onClick = {
     result = registrationMessage(input)
 }</code></pre></figure>
@@ -246,10 +321,16 @@
 <div class="sectionhead"><h2>3일차 수업</h2><a href="present.html?day=3">강사용 발표 화면 ↗</a></div>
 <div class="path">
 <aside><div class="sticky"><nav aria-label="3일차 교시"><a href="#block-9"><span>01</span><b>화면 읽기</b><small>18:00~18:50</small></a><a href="#block-10"><span>02</span><b>제목 크기 변경</b><small>19:00~19:50</small></a><a href="#block-11"><span>03</span><b>버튼과 상태</b><small>20:00~20:50</small></a><a href="#block-12"><span>04</span><b>결과 문구 변경</b><small>21:00~21:50</small></a></nav>
-<p>매시 50분 수업 후 10분간 쉽니다. 마지막 10분은 작업한 파일과 자리를 정리합니다.</p></div></aside>
+<p>매시 정각부터 50분 수업합니다. 21시 50분에는 작업을 저장하고 자리를 정리합니다.</p></div></aside>
 <div class="lessons"><article id="block-9">
-<div class="overline">1교시　 18:00~18:50</div>
+<div class="overline"><span>3일차 1교시　 18:00~18:50</span><a href="present.html?day=3#visual-9">원리 그림 크게 보기 ↗</a></div>
 <h3>화면 읽기</h3><p>두 반 모두 어제 고친 앱을 엽니다. 화면을 위에서 아래로 살펴보면 코드에서 각 요소를 찾기 쉽습니다.</p>
+<section class="principle" id="principle-9">
+<h4>Column 안에 쌓이는 네 개의 화면 요소</h4><figure class="motion" id="motion-9" data-scene="{&quot;n&quot;:9,&quot;kind&quot;:&quot;phone&quot;,&quot;steps&quot;:[[&quot;1000&quot;,&quot;&quot;,&quot;Text&quot;,&quot;음반명&quot;],[&quot;1000&quot;,&quot;&quot;,&quot;입력 칸&quot;,&quot;input&quot;],[&quot;1000&quot;,&quot;&quot;,&quot;버튼&quot;,&quot;onClick&quot;],[&quot;1000&quot;,&quot;등록 가능&quot;,&quot;Text&quot;,&quot;result&quot;]]}" aria-label="Column 안에 쌓이는 네 개의 화면 요소">
+<div class="stage3d" aria-hidden="true"><img alt="" loading="lazy" width="900" height="660" src="assets/steps/9.webp"><canvas width="900" height="660"></canvas></div>
+<ol class="trace"><li><b>Text</b><span>제목은 ALBUM_TITLE이 가리키는 글자입니다.</span></li><li><b>OutlinedTextField</b><span>판매자가 고치는 값은 input입니다. 아래에는 가격 안내가 붙습니다.</span></li><li><b>Button</b><span>화면에 ‘등록’이라는 이름을 붙입니다. 누르면 onClick이 실행됩니다.</span></li><li><b>Text</b><span>버튼을 누른 뒤에는 result를 읽는 두 번째 Text에 판정 문구가 보입니다.</span></li></ol></figure></section>
+<section class="syntax" id="syntax-9"><h4>Compose로 글자 한 줄을 그리는 함수</h4><div class="sample"><div class="sample-title">Kotlin 읽기 예시</div><pre><code>@Composable
+<span class="keyword">fun</span> <mark data-hop="0">AlbumScreen()</mark> { <mark data-hop="2">Text</mark>(<mark data-hop="1">ALBUM_TITLE</mark>) }</code></pre><div class="readouts"><p><b>1</b><span>앱이 이 함수를 불러 화면을 구성합니다.</span></p><p><b>2</b><span>이 이름에서 &quot;우리의 오후&quot;를 읽습니다.</span></p><p><b>3</b><span>읽은 제목을 글자로 표시합니다.</span></p></div></div><dl class="pieces"><dt><code>@Composable</code></dt><dd>Compose는 Kotlin 코드로 화면을 만드는 도구입니다. 이 표시는 아래 함수가 Compose로 화면을 구성하는 데 쓰인다고 알려 줍니다.</dd><dt><code>AlbumScreen()</code></dt><dd>괄호가 비어 있습니다. 이 함수를 부를 때 따로 건네야 하는 값이 없습니다.</dd><dt><code>Text(ALBUM_TITLE)</code></dt><dd>글자를 표시하는 <code>Text</code> 함수를 부릅니다. 괄호 안에 보여 줄 음반명을 건넵니다.</dd></dl><p class="meaning">음반명 한 줄만 남긴 예입니다. <code>AlbumScreen</code>이 화면을 구성할 때 <code>Text</code>가 ‘우리의 오후’를 보여 줍니다.</p></section>
 <dl class="tracks"><dt>기본반</dt><dd>음반명과 가격 입력 칸, 등록 버튼이 코드의 어느 부분에 해당하는지 찾는다.</dd>
 <dt>심화반</dt><dd>입력 안내와 판정 결과가 서로 다른 값을 읽는 과정을 살펴본다.</dd></dl>
 
@@ -261,17 +342,24 @@
 <p class="explain">같은 Text를 사용해도 읽어 오는 값이 다릅니다. 제목은 ALBUM_TITLE을, 판정 결과는 result를 표시합니다.</p>
 </section><section class="unit">
 <h4>입력 안내와 실행 결과의 위치</h4>
-<p>가격을 입력하는 방법은 입력 칸 아래에 보입니다. 등록 버튼 아래에는 버튼을 누른 뒤의 결과가 보입니다.</p>
+<p>입력 칸 아래에는 가격 안내가, 등록 버튼 아래에는 판정 결과가 보입니다. 아래 코드는 입력 칸과 결과 표시 부분에서 각각 발췌했습니다.</p>
 <pre><code>label = { Text(<span class="literal">&quot;판매 가격(원)&quot;</span>) }
 supportingText = { Text(PRICE_HINT) }
 
 Text(text = result, fontSize = <span class="number">18.sp</span>)</code></pre>
 <ol><li>앱을 실행하고 ‘1,000원 이상 입력’이 어느 위치에 보이는지 확인합니다.</li><li>1000으로 등록하면 버튼 아래에 ‘등록 가능’이 보입니다.</li><li>판매 가격을 다시 고치면 판정 결과만 사라지고 입력 안내는 남습니다.</li></ol>
-<p class="explain">가격 안내는 PRICE_HINT에 들어 있습니다. 버튼 아래의 문구는 사용자가 마지막으로 누른 순간에 result에 담긴 값입니다.</p>
+<p class="explain">가격 안내는 PRICE_HINT에서 읽습니다. 버튼 아래는 result를 읽습니다. 입력을 고치면 result가 비워져도 가격 안내는 남습니다.</p>
 </section>
+
+<section class="case" id="case-9"><h4>‘음반 등록’은 왜 AlbumScreen.kt에서 찾을 수 없을까?</h4><p>앱 위쪽에는 작은 음반 그림과 ‘음반 등록’이 나란히 있고, 그 아래에 ‘우리의 오후’가 있습니다. 이 한 화면을 두 파일이 나눠 그립니다.</p><dl class="pieces"><dt><code>MainActivity.kt</code></dt><dd>앱이 시작되면 <code>setContent</code> 안에서 <code>AlbumLab()</code>을 부릅니다. 이 함수가 화면의 색과 바깥 여백을 정합니다.</dd><dt><code>Row</code></dt><dd><code>AlbumLab</code> 안의 <code>Row</code>가 음반 그림과 ‘음반 등록’을 가로로 배치합니다. 그 아래에는 가로 구분선이 있습니다.</dd><dt><code>AlbumScreen()</code></dt><dd>구분선 다음에 이 함수를 부릅니다. 여기부터는 <code>AlbumScreen.kt</code>의 <code>Column</code>이 음반명, 가격 칸, 버튼, 결과를 세로로 놓습니다.</dd></dl><p class="meaning">음반명을 바꿔도 위쪽의 ‘음반 등록’은 그대로 남습니다. 화면의 어느 부분을 어떤 함수가 그리는지 알면 수정할 파일이 좁혀집니다.</p></section>
 </article><article id="block-10">
-<div class="overline">2교시　 19:00~19:50</div>
+<div class="overline"><span>3일차 2교시　 19:00~19:50</span><a href="present.html?day=3#visual-10">원리 그림 크게 보기 ↗</a></div>
 <h3>제목 크기 변경</h3><p>기본반은 어제 수정한 앱을 이어서 씁니다. 심화반은 버튼에 문제가 있는 예제로 시작해 글자 크기를 바꾼 뒤, 다음 교시에 버튼의 동작을 고칩니다.</p>
+<section class="principle" id="principle-10">
+<h4>제목 한 줄만 키울 때 움직이는 것</h4><figure class="motion" id="motion-10" data-scene="{&quot;n&quot;:10,&quot;kind&quot;:&quot;phone&quot;,&quot;steps&quot;:[[&quot;1000&quot;,&quot;&quot;,&quot;음반명&quot;,&quot;24.sp&quot;],[&quot;1000&quot;,&quot;&quot;,&quot;음반명&quot;,&quot;30.sp&quot;],[&quot;1000&quot;,&quot;&quot;,&quot;등록 버튼&quot;,&quot;18.sp&quot;]]}" aria-label="제목 한 줄만 키울 때 움직이는 것">
+<div class="stage3d" aria-hidden="true"><img alt="" loading="lazy" width="900" height="660" src="assets/steps/10.webp"><canvas width="900" height="660"></canvas></div>
+<ol class="trace"><li><b>fontSize = 24.sp</b><span>현재 제목의 크기입니다. 그 아래에 가격 칸과 등록 버튼이 놓입니다.</span></li><li><b>fontSize = 30.sp</b><span>제목을 키우면 필요한 높이도 커집니다. 다음 요소가 아래로 밀립니다.</span></li><li><b>fontSize = 18.sp</b><span>등록 버튼은 별개의 Text를 씁니다. 글자 크기는 유지됩니다.</span></li></ol></figure></section>
+<section class="syntax" id="syntax-10"><h4>Text 괄호 안에서 등호를 읽는 법</h4><div class="sample"><div class="sample-title">Kotlin 읽기 예시</div><pre><code><mark data-hop="2">Text</mark>(<mark data-hop="0">text = ALBUM_TITLE</mark>, <mark data-hop="1">fontSize = <span class="number">30.sp</span></mark>)</code></pre><div class="readouts"><p><b>1</b><span>보여 줄 내용으로 &quot;우리의 오후&quot;를 건넵니다.</span></p><p><b>2</b><span>글자 크기로 30.sp를 건넵니다.</span></p><p><b>3</b><span>이 호출은 음반명에만 적용됩니다. 버튼 글자는 여전히 18.sp입니다.</span></p></div></div><dl class="pieces"><dt><code>text = ALBUM_TITLE</code></dt><dd>여기서 <code>text</code>는 <code>Text</code>가 받을 항목의 이름입니다. 등호 오른쪽의 음반명을 이 항목에 건넵니다.</dd><dt><code>,</code></dt><dd>한 함수에 여러 값을 건넬 때 항목 사이를 쉼표로 나눕니다.</dd><dt><code>fontSize</code></dt><dd>보여 줄 글자의 크기를 지정하는 항목입니다.</dd><dt><code>30.sp</code></dt><dd><code>sp</code>는 글자 크기에 쓰는 단위입니다. 점을 찍어 숫자 30에 이 단위를 붙입니다.</dd></dl><p class="meaning">글자 내용으로는 음반명을, 크기로는 30sp를 건네서 제목 한 줄을 그립니다. 여기서 두 등호는 각각 어떤 항목에 값을 건넬지 짚어 줍니다.</p></section>
 <dl class="tracks"><dt>기본반</dt><dd>음반명의 글자 크기만 24.sp에서 30.sp로 키운다.</dd>
 <dt>심화반</dt><dd>연습 파일에서 같은 문구가 나오는 버튼을 확인하고 제목 크기를 수정한다.</dd></dl>
 <section class="starter" id="button">
@@ -280,7 +368,7 @@ Text(text = result, fontSize = <span class="number">18.sp</span>)</code></pre>
 <p>프로젝트 밖에 현재 작업을 보관합니다. 강사 시연에 맞춰 위 파일의 내용으로 <code>app/src/main/java/kr/albumlab/AlbumScreen.kt</code>를 교체하고 다시 실행합니다.</p></section>
 <section class="unit">
 <h4>음반명을 표시하는 Text 찾기</h4>
-<p>fontSize는 글자의 크기를 지정하는 속성입니다. 이 예제에서는 제목, 버튼, 결과에 각각 크기를 지정합니다.</p>
+<p>fontSize는 글자 크기를 정합니다. 아래는 파일의 서로 다른 위치에서 제목, 버튼, 결과를 표시하는 줄만 모은 것입니다.</p>
 <pre><code>Text(text = ALBUM_TITLE, fontSize = <span class="number">24.sp</span>)
 Text(<span class="literal">&quot;등록&quot;</span>, fontSize = <span class="number">18.sp</span>)
 Text(text = result, fontSize = <span class="number">18.sp</span>)</code></pre>
@@ -293,9 +381,19 @@ Text(text = result, fontSize = <span class="number">18.sp</span>)</code></pre>
 <ol><li>수정한 앱을 실행해 ‘우리의 오후’가 커졌는지 확인합니다.</li><li>버튼과 결과의 글자는 계속 18.sp로 보입니다.</li><li>기본반은 999와 1000의 판정을 확인하고 심화반은 두 입력에서 같은 문구가 남는지 확인합니다.</li></ol>
 <p class="explain">제목만 커지고 버튼의 동작은 각자 사용한 시작 파일과 같습니다. 글자 크기를 바꾸는 코드와 가격을 검사하는 코드는 따로 있습니다.</p>
 </section>
+
+<section class="case" id="case-10"><h4>제목만 키웠는데 가격 칸도 아래로 내려간 이유</h4><p>제목이 차지하는 높이가 커지면 다음 요소의 출발점도 내려갑니다. 화면에서 보이는 크기와 간격은 각각 다른 줄에서 정합니다.</p><dl class="pieces"><dt><code>fontSize = 30.sp</code></dt><dd>음반명 글자 크기를 정합니다. 긴 제목이 두 줄로 넘어가면 가격 칸도 그만큼 더 내려갑니다.</dd><dt><code>spacedBy(16.dp)</code></dt><dd><code>Column</code>이 이웃한 요소 사이에 두는 간격입니다. 제목이 커져도 제목 영역의 끝에서 가격 칸까지의 간격은 유지됩니다.</dd><dt><code>heightIn(min = 52.dp)</code></dt><dd>버튼이 확보하려는 최소 높이입니다. 버튼 안 ‘등록’의 글자 크기는 그 안의 <code>Text</code>에서 따로 <code>18.sp</code>로 정합니다.</dd></dl><p class="meaning">글자 크기는 <code>sp</code>로, 여기서 사용한 간격과 최소 높이는 <code>dp</code>로 표시합니다. 아래쪽 요소가 함께 이동해도 그 안의 글자까지 커졌다는 뜻은 아닙니다.</p></section>
 </article><article id="block-11">
-<div class="overline">3교시　 20:00~20:50</div>
-<h3>버튼과 상태</h3><p>등록 버튼을 누르면 입력에 맞는 결과를 표시합니다. 판매자가 가격을 다시 입력하면 이전 결과를 지웁니다. 두 순간에 실행되는 코드를 나누어 살펴봅니다.</p>
+<div class="overline"><span>3일차 3교시　 20:00~20:50</span><a href="present.html?day=3#visual-11">원리 그림 크게 보기 ↗</a></div>
+<h3>버튼과 상태</h3><p>화면이 기억하는 현재 값을 상태라고 합니다. 이 앱은 입력한 가격을 input에, 그 가격을 검사한 문구를 result에 기억합니다. 판매자가 무엇을 했는지에 따라 서로 다른 코드가 이 두 상태를 바꿉니다.</p>
+<section class="principle" id="principle-11">
+<h4>버튼을 누른 순간과 다시 입력한 순간</h4><figure class="motion" id="motion-11" data-scene="{&quot;n&quot;:11,&quot;kind&quot;:&quot;phone&quot;,&quot;steps&quot;:[[&quot;1000&quot;,&quot;&quot;,&quot;input&quot;,&quot;\&quot;1000\&quot;&quot;],[&quot;1000&quot;,&quot;등록 가능&quot;,&quot;result&quot;,&quot;등록 가능&quot;],[&quot;999&quot;,&quot;&quot;,&quot;result&quot;,&quot;\&quot;\&quot;&quot;],[&quot;999&quot;,&quot;가격 조건을 확인하세요&quot;,&quot;input&quot;,&quot;\&quot;999\&quot;&quot;]]}" aria-label="버튼을 누른 순간과 다시 입력한 순간">
+<div class="stage3d" aria-hidden="true"><img alt="" loading="lazy" width="900" height="660" src="assets/steps/11.webp"><canvas width="900" height="660"></canvas></div>
+<ol class="trace"><li><b>onClick</b><span>현재 input은 &quot;1000&quot;입니다. 등록을 누르면 검사 함수가 이 글자를 받습니다.</span></li><li><b>result = registrationMessage(input)</b><span>오른쪽 함수가 돌려준 ‘등록 가능’을 왼쪽 result에 넣습니다. 화면이 이 값을 읽습니다.</span></li><li><b>onValueChange</b><span>가격을 999로 고치는 순간 input이 바뀝니다. result에 빈 문자열을 넣어 이전 안내를 지웁니다.</span></li><li><b>onClick</b><span>다시 등록하면 새 값 999를 판정합니다. 이번에는 거절 문구가 보입니다.</span></li></ol></figure></section>
+<section class="syntax" id="syntax-11"><h4>버튼을 그릴 때와 눌렀을 때의 차이</h4><div class="sample"><div class="sample-title">Kotlin 읽기 예시</div><pre><code>Button(<mark data-hop="1">onClick</mark> = {
+    <mark data-hop="3">result =</mark>
+        <mark data-hop="2">registrationMessage(input)</mark>
+}) { <mark data-hop="0">Text(<span class="literal">&quot;등록&quot;</span>)</mark> }</code></pre><div class="readouts"><p><b>1</b><span>먼저 버튼에 ‘등록’이 보입니다. 아직 가격을 검사하지 않았습니다.</span></p><p><b>2</b><span>등록 버튼을 누른 순간 중괄호 안의 코드가 실행됩니다.</span></p><p><b>3</b><span>현재 input은 &quot;1000&quot;입니다. 함수가 &quot;등록 가능&quot;을 돌려줍니다.</span></p><p><b>4</b><span>result에 &quot;등록 가능&quot;을 넣으면 이 상태를 읽는 화면에 문구가 나타납니다.</span></p></div></div><dl class="pieces"><dt><code>onClick</code></dt><dd>버튼을 누르는 사건을 클릭 이벤트라고 부릅니다. 이 항목에는 그때 할 일을 건넵니다.</dd><dt><code>{</code></dt><dd>여기서 중괄호로 묶어 건네는 작은 함수를 람다라고 합니다. 첫 번째 중괄호 안의 코드는 버튼을 누를 때 실행됩니다.</dd><dt><code>result =</code></dt><dd>먼저 오른쪽 함수가 현재 입력을 받아 문구를 돌려줍니다. 그 문구를 <code>result</code>에 넣습니다.</dd><dt><code>Text(&quot;등록&quot;)</code></dt><dd>닫는 괄호 뒤의 중괄호는 버튼 안에 무엇을 보여 줄지 정합니다. 버튼에 ‘등록’이라고 씁니다.</dd></dl><p class="meaning">먼저 ‘등록’이라고 적힌 버튼이 보입니다. 나중에 누르면 그 순간의 가격을 검사하고 결과 문구를 바꿉니다.</p></section>
 <dl class="tracks"><dt>기본반</dt><dd>버튼을 누르거나 가격을 수정할 때 result가 바뀌는 과정을 확인한다.</dd>
 <dt>심화반</dt><dd>고정 문구를 표시하던 onClick에서 판정 함수를 호출하도록 복원한다.</dd></dl>
 
@@ -306,7 +404,7 @@ Text(text = result, fontSize = <span class="number">18.sp</span>)</code></pre>
     result = registrationMessage(input)
 }</code></pre>
 <ol><li>[4]의 Button에서 onClick을 찾습니다.</li><li>심화반은 onClick 안의 고정 문구 대입을 result = registrationMessage(input)으로 교체하고 실행합니다.</li><li>두 반 모두 999에서 거절 안내가, 1000에서 ‘등록 가능’이 나오는지 확인합니다.</li></ol>
-<p class="explain">함수를 호출하면 입력에 맞는 문구를 돌려줍니다. 그 문구를 result에 대입해야 버튼 아래의 글자가 바뀝니다.</p>
+<p class="explain">registrationMessage(input)만 실행하면 계산한 답을 버리게 됩니다. 앞에 result = 를 붙이면 답을 저장합니다. Compose는 바뀐 상태를 읽는 부분을 다시 실행해 화면을 갱신할 수 있습니다. 이를 재구성이라고 합니다.</p>
 </section><section class="unit">
 <h4>새 가격을 입력하면 이전 결과가 사라집니다</h4>
 <p>Compose는 화면에 쓰는 상태가 달라지면 그 값을 읽는 부분을 갱신합니다. 이 앱은 입력을 고칠 때마다 onValueChange를 실행합니다.</p>
@@ -317,9 +415,22 @@ Text(text = result, fontSize = <span class="number">18.sp</span>)</code></pre>
 <ol><li>1000을 넣고 등록해 ‘등록 가능’을 띄웁니다.</li><li>금액을 999로 바꾸면 버튼을 누르기 전에 이전 문구가 사라집니다.</li><li>등록을 다시 누르면 이번 가격에 맞는 거절 안내가 나타납니다.</li></ol>
 <p class="explain">새 가격을 검사하기 전에 이전 성공 문구가 남아 있으면 999원도 허용된 것처럼 보입니다. result에 빈 문자열을 넣어 혼동을 막습니다.</p>
 </section>
+<section class="syntax" id="syntax-state"><h4>입력한 금액은 왜 다시 그려도 1000으로 돌아가지 않을까?</h4><div class="sample"><div class="sample-title">Kotlin 읽기 예시</div><pre><code><mark data-hop="2"><span class="keyword">var</span> input <span class="keyword">by</span></mark> <mark data-hop="3">rememberSaveable</mark> {
+    <mark data-hop="1">mutableStateOf</mark>(
+        <mark data-hop="0">SAMPLE_PRICE.toString()</mark>
+    )
+}</code></pre><div class="readouts"><p><b>1</b><span>처음에는 정수 1000을 문자열 &quot;1000&quot;으로 바꿉니다.</span></p><p><b>2</b><span>이 글자를 시작값으로 삼아 바뀔 수 있는 상태를 만듭니다.</span></p><p><b>3</b><span>판매자가 999를 입력하면 input에 &quot;999&quot;를 대입합니다.</span></p><p><b>4</b><span>화면을 다시 구성할 때 기존 상태를 기억하므로 입력 칸에는 &quot;999&quot;가 남습니다.</span></p></div></div><dl class="pieces"><dt><code>mutableStateOf</code></dt><dd>보통의 지역 변수에 대입하기만 하면 Compose는 값이 바뀐 줄 모릅니다. 이 함수로 만든 상태는 값이 바뀌었을 때 그 값을 읽은 화면을 다시 구성할 수 있게 합니다.</dd><dt><code>by</code></dt><dd>상태에 든 값을 읽고 쓰는 일을 대신 처리하게 합니다. 그래서 코드에서는 <code>input.value</code>까지 쓰지 않고 <code>input</code>이라고 읽고 씁니다.</dd><dt><code>rememberSaveable</code></dt><dd>같은 화면이 다시 구성될 때 상태를 기억합니다. 이 예제의 문자열은 기기 회전으로 화면이 새로 만들어질 때도 저장된 상태에서 복원될 수 있습니다.</dd></dl><p class="meaning">정상적으로 복원한 값이 있으면 그것을 씁니다. 복원할 값도, 기억하고 있던 값도 없이 처음 시작할 때만 중괄호 안에서 시작값을 만듭니다. 이 기능으로 음반이 판매 목록에 저장되지는 않습니다.</p><a class="source-link" href="https://developer.android.com/develop/ui/compose/state?hl=ko">Android Developers의 상태 설명 ↗</a></section>
+<section class="case" id="case-11"><h4>똑같이 1000이 보이는데 결과가 다른 이유</h4><p>판매자가 1,000원을 검사한 뒤 실수로 마지막 0을 지웠다가 다시 붙였습니다. 입력 칸은 원래대로 돌아왔는데 버튼 아래는 비어 있습니다.</p><dl class="pieces"><dt>처음 검사</dt><dd><code>input</code>은 <code>&quot;1000&quot;</code>이고, 등록을 누른 뒤 <code>result</code>에는 ‘등록 가능’이 남습니다.</dd><dt>한 글자 삭제</dt><dd><code>input</code>이 <code>&quot;100&quot;</code>으로 바뀝니다. <code>onValueChange</code>가 <code>result</code>도 비웁니다.</dd><dt>0을 다시 입력</dt><dd><code>input</code>은 <code>&quot;1000&quot;</code>으로 돌아옵니다. 아직 등록을 누르지 않아 <code>result</code>는 그대로 비어 있습니다.</dd></dl><p class="meaning">입력 칸은 지금 적힌 가격을 보여 줍니다. 결과 문구는 그 가격으로 검사를 마쳤을 때 생깁니다. 두 값을 따로 보관하면 ‘아직 검사 전’인 순간도 표현할 수 있습니다.</p></section>
 </article><article id="block-12">
-<div class="overline">4교시　 21:00~21:50</div>
+<div class="overline"><span>3일차 4교시　 21:00~21:50</span><a href="present.html?day=3#visual-12">원리 그림 크게 보기 ↗</a></div>
 <h3>결과 문구 변경</h3><p>가격 검사를 통과했을 때 보여 주는 글자를 ‘등록할 수 있어요’로 바꿉니다. 최저가와 실패 안내는 그대로 둡니다.</p>
+<section class="principle" id="principle-12">
+<h4>성공 문구를 바꾸면 어떤 경로에 영향이 갈까?</h4><figure class="motion" id="motion-12" data-scene="{&quot;n&quot;:12,&quot;kind&quot;:&quot;branch&quot;,&quot;rules&quot;:[&quot;checkPrice(price)&quot;,&quot;등록 가능&quot;,&quot;가격 조건을 확인하세요&quot;],&quot;steps&quot;:[[&quot;1000&quot;,true,&quot;등록 가능&quot;],[&quot;1000&quot;,true,&quot;등록할 수 있어요&quot;],[&quot;999&quot;,false,&quot;등록할 수 있어요&quot;]]}" aria-label="성공 문구를 바꾸면 어떤 경로에 영향이 갈까?">
+<div class="stage3d" aria-hidden="true"><img alt="" loading="lazy" width="900" height="660" src="assets/steps/12.webp"><canvas width="900" height="660"></canvas></div>
+<ol class="trace"><li><b>수정 전 · 1000</b><span>가격 조건이 참이므로 SUCCESS_MESSAGE의 원래 값이 표시됩니다.</span></li><li><b>수정 후 · 1000</b><span>같은 경로로 들어가도 바뀐 상수에서 ‘등록할 수 있어요’를 읽습니다.</span></li><li><b>수정 후 · 999</b><span>거절 경로에서는 성공 문구를 읽지 않습니다. 안내는 전과 같습니다.</span></li></ol></figure></section>
+<section class="syntax" id="syntax-12"><h4>화살표 앞에는 새 입력, 뒤에는 할 일</h4><div class="sample"><div class="sample-title">Kotlin 읽기 예시</div><pre><code>onValueChange = { <mark data-hop="0">newInput -&gt;</mark>
+    <mark data-hop="1">input = newInput</mark>
+    <mark data-hop="2">result = <span class="literal">&quot;&quot;</span></mark> }</code></pre><div class="readouts"><p><b>1</b><span>&quot;10&quot; 뒤에 5를 붙이면 새 글자 전체인 &quot;105&quot;를 받습니다.</span></p><p><b>2</b><span>입력 칸이 읽는 값이 &quot;10&quot;에서 &quot;105&quot;로 바뀝니다.</span></p><p><b>3</b><span>이전 결과가 지워집니다. 아직 105원을 검사하지 않았습니다.</span></p></div></div><dl class="pieces"><dt><code>onValueChange</code></dt><dd>사용자가 입력 칸의 내용을 고칠 때 실행할 함수를 건네는 자리입니다.</dd><dt><code>newInput -&gt;</code></dt><dd>화살표 앞에는 건네받은 값의 이름, 뒤에는 할 일을 적습니다. <code>newInput</code>은 수정한 뒤의 입력 전체입니다.</dd><dt><code>input = newInput</code></dt><dd>새로 받은 글자 전체를 화면이 읽는 <code>input</code>에 넣습니다.</dd><dt><code>&quot;&quot;</code></dt><dd>따옴표 사이에 글자가 하나도 없는 빈 문자열입니다. 공백 한 칸이 들어 있는 <code>&quot; &quot;</code>과도 다릅니다.</dd></dl><p class="meaning">입력 칸에 ‘10’이 적혀 있을 때 5를 덧붙이면 <code>newInput</code>으로 ‘105’ 전체가 들어옵니다. 앱은 ‘105’를 보여 주고 지난 결과를 지웁니다.</p></section>
 <dl class="tracks"><dt>기본반</dt><dd>통과했을 때만 새 성공 문구가 보이는지 확인한다.</dd>
 <dt>심화반</dt><dd>성공 문구를 바꾼 뒤에도 checkPrice의 판정이 유지되는지 두 가격으로 확인한다.</dd></dl>
 
@@ -336,21 +447,29 @@ Text(text = result, fontSize = <span class="number">18.sp</span>)</code></pre>
 <ol><li>1000으로 등록한 뒤 성공 문구가 보이는지 확인합니다.</li><li>가격을 999로 바꾸고 잠시 멈추면 결과 자리가 비어 있습니다.</li><li>다시 등록하면 기존 거절 안내가 보입니다.</li></ol>
 <p class="explain">입력을 바꿀 때는 결과를 지우고 버튼을 누를 때는 새 결과를 표시합니다. 이 두 동작이 분리되어야 이전 가격의 결과가 남지 않습니다.</p>
 </section>
+
+<section class="case" id="case-12"><h4>‘등록할 수 있어요’와 ‘등록했어요’의 차이</h4><p>‘등록했어요’라는 문구를 본 판매자는 다른 사람도 자기 음반을 볼 수 있다고 기대합니다. 이 앱이 어디까지 처리했는지는 버튼에서 시작한 코드를 따라가면 알 수 있습니다.</p><dl class="pieces"><dt>가격 검사</dt><dd><code>checkPrice</code>가 돌려주는 <code>true</code>는 입력한 가격이 허용 범위에 든다는 뜻입니다.</dd><dt>화면 표시</dt><dd><code>registrationMessage</code>가 성공 문구를 돌려주면 <code>Text</code>가 그 문구를 화면에 보여 줍니다. 상품을 서버로 보내는 코드는 없습니다.</dd><dt>음반 가게의 예</dt><dd>직원이 진열대에서 마지막 한 장을 발견하면 ‘재고가 있어요’라고 말할 수 있습니다. ‘예약했어요’라고 하려면 손님 몫으로 한 장을 확보해야 합니다.</dd></dl><p class="meaning">완료를 뜻하는 문구에는 그 일을 마쳤다는 근거가 필요합니다. 이 앱에서 확인한 사실은 지금 적은 가격으로 등록할 수 있다는 데까지입니다.</p></section>
 </article></div>
 </div></section><section class="day wrap" id="day-4">
 <div class="hero">
 <div class="intro"><div class="date">4일차　 /　 1월 14일(목)　 18:00~22:00</div>
 <h2 class="headline">어제 통과했던 가격이<br>다시 거절되는 경우</h2>
-<p class="brief">같은 가격을 서로 다른 버전에서 실행합니다. 1,000원에서만 달라진 결과를 단서로 원인을 찾고 비교식을 고친 뒤 다시 검사합니다.</p></div>
+<p class="brief">같은 가격을 서로 다른 버전에서 실행합니다. 1,000원에서만 달라진 결과를 단서로 원인을 찾고 비교식을 고친 뒤 다시 검사합니다.</p>
+<p class="plan">오류 재현 · 원인 추적 · 수정 후 재검사</p></div>
 <div class="shots"><figure><img loading="lazy" src="assets/04_bug_1000.png" width="720" height="1520" alt="수정 전, 1,000원 거절 앱 화면"><figcaption>수정 전, 1,000원 거절</figcaption></figure><figure><img loading="lazy" src="assets/04_fix_1000.png" width="720" height="1520" alt="수정 후, 1,000원 허용 앱 화면"><figcaption>수정 후, 1,000원 허용</figcaption></figure></div>
 </div>
 <div class="sectionhead"><h2>4일차 수업</h2><a href="present.html?day=4">강사용 발표 화면 ↗</a></div>
 <div class="path">
 <aside><div class="sticky"><nav aria-label="4일차 교시"><a href="#block-13"><span>01</span><b>기존 동작 확인</b><small>18:00~18:50</small></a><a href="#block-14"><span>02</span><b>오류 버전 검사</b><small>19:00~19:50</small></a><a href="#block-15"><span>03</span><b>오류 원인 찾기</b><small>20:00~20:50</small></a><a href="#block-16"><span>04</span><b>수정 후 재검사</b><small>21:00~21:50</small></a></nav>
-<p>매시 50분 수업 후 10분간 쉽니다. 마지막 10분은 작업한 파일과 자리를 정리합니다.</p></div></aside>
+<p>매시 정각부터 50분 수업합니다. 21시 50분에는 작업을 저장하고 자리를 정리합니다.</p></div></aside>
 <div class="lessons"><article id="block-13">
-<div class="overline">1교시　 18:00~18:50</div>
+<div class="overline"><span>4일차 1교시　 18:00~18:50</span><a href="present.html?day=4#visual-13">원리 그림 크게 보기 ↗</a></div>
 <h3>기존 동작 확인</h3><p>코드가 바뀐 뒤 잘되던 기능에 다시 문제가 생기는 현상을 회귀라고 합니다. 먼저 어제 완성한 앱으로 정상 동작을 확인합니다.</p>
+<section class="principle" id="principle-13">
+<h4>문구가 바뀌어도 유지해야 하는 동작</h4><figure class="motion" id="motion-13" data-scene="{&quot;n&quot;:13,&quot;kind&quot;:&quot;compare&quot;,&quot;rules&quot;:[&quot;2일차 · 수정 후&quot;,&quot;3일차 · 문구 변경 후&quot;,[999,1000,1001],&quot;ge&quot;,&quot;ge&quot;],&quot;steps&quot;:[999,1000,1001]}" aria-label="문구가 바뀌어도 유지해야 하는 동작">
+<div class="stage3d" aria-hidden="true"><img alt="" loading="lazy" width="900" height="660" src="assets/steps/13.webp"><canvas width="900" height="660"></canvas></div>
+<ol class="trace"><li><b>999원</b><span>두 버전 모두 최저가 아래는 거절합니다.</span></li><li><b>1,000원</b><span>‘등록 가능’이 ‘등록할 수 있어요’로 바뀌었어도 두 버전 모두 허용해야 합니다.</span></li><li><b>1,001원</b><span>최저가보다 큰 금액도 두 버전 모두 허용합니다. 이 결과를 다음 버전과 대조합니다.</span></li></ol></figure></section>
+
 <dl class="tracks"><dt>기본반</dt><dd>999, 1000, 1001에서 정상 동작을 확인하고 어제 파일을 백업한다.</dd>
 <dt>심화반</dt><dd>필수 입력과 숫자 형식, 가격 범위를 검사하는 경우를 구분한다.</dd></dl>
 
@@ -367,9 +486,17 @@ Text(text = result, fontSize = <span class="number">18.sp</span>)</code></pre>
 <ol><li>999는 최저가보다 낮으므로 거절됩니다.</li><li>1000은 최저가와 같으므로 허용됩니다.</li><li>1001도 허용되어야 최저가와 같은 금액만 통과시키는 실수를 걸러낼 수 있습니다.</li></ol>
 <p class="explain">세 값을 비교하면 최저가를 포함하는지, 그보다 낮은 값은 차단하는지, 높은 값은 받는지 확인할 수 있습니다.</p>
 </section>
+
+<section class="case" id="case-13"><h4>재고가 세 장일 때 두 장도 팔 수 없는 실수</h4><p>한 손님이 음반을 한 장부터 남은 수량까지 살 수 있는 가게입니다. 재고가 세 장일 때 ‘세 장 주문 성공’만 확인하면 어떤 실수가 숨어 있을까요?</p><dl class="pieces"><dt>세 장 주문</dt><dd>주문 수량이 재고와 같을 때만 판매하는 코드도 여기서는 성공합니다.</dd><dt>두 장 주문</dt><dd>이 주문까지 거절하면 재고를 전부 사야만 결제할 수 있습니다. ‘재고와 같다’와 ‘재고 이하다’가 갈리는 경우입니다.</dd><dt>네 장 주문</dt><dd>재고보다 한 장 더 많습니다. 주문 수량을 전혀 검사하지 않는 코드는 이 주문까지 받아 버립니다.</dd></dl><p class="meaning">최저가는 한 단계 아래가 거절 쪽이고, 재고처럼 위로 한계가 있으면 한 단계 위가 거절 쪽입니다. 기준을 사이에 둔 두 값은 서로 다른 실수를 드러냅니다.</p></section>
 </article><article id="block-14">
-<div class="overline">2교시　 19:00~19:50</div>
+<div class="overline"><span>4일차 2교시　 19:00~19:50</span><a href="present.html?day=4#visual-14">원리 그림 크게 보기 ↗</a></div>
 <h3>오류 버전 검사</h3><p>두 반 모두 같은 버전으로 오류를 재현합니다. 직전에 실행한 정상 버전과 같은 금액을 넣으면 어떤 판정이 달라졌는지 확인할 수 있습니다.</p>
+<section class="principle" id="principle-14">
+<h4>숫자처럼 보이는 글자가 가격이 되기까지</h4><figure class="motion" id="motion-14" data-scene="{&quot;n&quot;:14,&quot;kind&quot;:&quot;stack&quot;,&quot;steps&quot;:[[&quot;공백 제거&quot;,&quot;\&quot;001000\&quot;&quot;],[&quot;형식 검사&quot;,&quot;false&quot;],[&quot;정수 변환&quot;,&quot;1000&quot;],[&quot;가격 판정&quot;,&quot;false&quot;]]}" aria-label="숫자처럼 보이는 글자가 가격이 되기까지">
+<div class="stage3d" aria-hidden="true"><img alt="" loading="lazy" width="900" height="660" src="assets/steps/14.webp"><canvas width="900" height="660"></canvas></div>
+<ol class="trace"><li><b>input.trim()</b><span>&quot; 001000 &quot;에서 앞뒤의 공백만 지웁니다. 앞자리 0은 아직 남습니다.</span></li><li><b>raw.any { it !in &#x27;0&#x27;..&#x27;9&#x27; }</b><span>숫자가 아닌 글자가 있는지 찾습니다. 모두 숫자라서 이 조건은 거짓입니다.</span></li><li><b>raw.toIntOrNull()</b><span>글자 여섯 개를 정수 하나로 변환합니다. 앞자리 0은 정수에 남지 않습니다.</span></li><li><b>checkPrice(1000)</b><span>4일차 오류 버전은 여전히 1000 &gt; 1000을 계산합니다. 형식이 맞아도 가격에서 거절됩니다.</span></li></ol></figure></section>
+<section class="syntax" id="syntax-14"><h4>정수로 바꾸지 못했을 때의 null</h4><div class="sample"><div class="sample-title">Kotlin 읽기 예시</div><pre><code><span class="keyword">val</span> price = <mark data-hop="0">raw.toIntOrNull()</mark>
+    <mark data-hop="1">?:</mark> <mark data-hop="2"><span class="keyword">return</span> <span class="literal">&quot;숫자를 확인하세요&quot;</span></mark></code></pre><div class="readouts"><p><b>1</b><span>&quot;2147483648&quot;을 Int로 바꿀 수 없어 null이 나옵니다.</span></p><p><b>2</b><span>왼쪽 값이 null이므로 오른쪽으로 넘어갑니다.</span></p><p><b>3</b><span>안내 문구를 돌려주고 바로 끝납니다. checkPrice는 실행되지 않습니다.</span></p></div></div><dl class="pieces"><dt><code>raw</code></dt><dd>앞뒤 공백을 지운 입력입니다. 이 줄까지 왔다면 숫자 모양의 글자만 남아 있습니다.</dd><dt><code>toIntOrNull()</code></dt><dd>글자를 정수로 바꿉니다. 정수로 담을 수 없으면 값이 없다는 표시인 <code>null</code>을 돌려줍니다.</dd><dt><code>?:</code></dt><dd>왼쪽에 값이 있으면 그 값을 씁니다. 왼쪽이 <code>null</code>일 때만 오른쪽을 실행합니다.</dd><dt><code>return</code></dt><dd>안내 문구를 돌려주고 지금 함수를 끝냅니다. 그 아래의 가격 비교는 실행되지 않습니다.</dd></dl><p class="meaning">‘0’은 정수 0이 되므로 가격 비교까지 갑니다. ‘2147483648’은 <code>Int</code>에 담기지 않아 <code>null</code>이 나오고, 함수가 곧바로 ‘숫자를 확인하세요’를 돌려줍니다.</p></section>
 <dl class="tracks"><dt>기본반</dt><dd>오류 버전에서 세 금액을 실행해 이전과 다른 판정을 찾는다.</dd>
 <dt>심화반</dt><dd>공백과 쉼표가 있는 입력, 정수 범위를 넘는 입력으로 각 검사 단계를 구분한다.</dd></dl>
 <section class="starter" id="reproduce">
@@ -392,9 +519,16 @@ Text(text = result, fontSize = <span class="number">18.sp</span>)</code></pre>
 <ol><li>빈칸이나 공백만 입력하면 ‘가격을 입력하세요’가 보입니다.</li><li>쉼표를 넣은 1,000은 숫자 형식 오류입니다. 숫자 0은 형식이 맞아 가격 비교까지 진행됩니다.</li><li>2147483648은 Int에 담을 수 없어 ‘숫자를 확인하세요’가 보입니다.</li></ol>
 <p class="explain">Int의 최댓값은 2147483647입니다. 더 큰 정수는 toIntOrNull()이 null을 돌려주므로 가격을 비교하기 전에 검사가 끝납니다.</p>
 </section>
+
+<section class="case" id="case-14"><h4>앞에 붙은 0과 중간에 낀 공백은 어떻게 처리될까</h4><p>4일차 오류 버전에서 세 가지 입력을 비교합니다. 큰따옴표는 문자열의 양 끝을 표시합니다.</p><dl class="pieces"><dt><code>&quot; 1001 &quot;</code></dt><dd><code>trim()</code>이 양 끝의 공백을 지웁니다. 남은 숫자 네 자리는 정수 1001로 바뀌어 검사를 통과합니다.</dd><dt><code>&quot;01001&quot;</code></dt><dd>앞의 0도 허용된 숫자입니다. 정수로 바뀌면 값은 똑같이 1001이고, 입력 칸에는 다섯 글자가 남습니다.</dd><dt><code>&quot;1 001&quot;</code></dt><dd>가운데 공백은 그대로 남습니다. 숫자 이외의 글자가 있어 ‘숫자를 확인하세요’에서 검사가 끝납니다.</dd></dl><p class="meaning"><code>raw</code>와 <code>price</code>는 함수가 검사에 쓰는 값입니다. 함수는 문구만 돌려주므로 입력 칸의 원문 <code>input</code>에는 앞의 0이나 공백이 그대로 남습니다.</p></section>
 </article><article id="block-15">
-<div class="overline">3교시　 20:00~20:50</div>
+<div class="overline"><span>4일차 3교시　 20:00~20:50</span><a href="present.html?day=4#visual-15">원리 그림 크게 보기 ↗</a></div>
 <h3>오류 원인 찾기</h3><p>강사가 방금 본 문제를 말로 설명하고 같은 동작을 다시 보여 줍니다. 다른 금액을 넣었을 때의 차이로 원인 후보를 좁힙니다.</p>
+<section class="principle" id="principle-15">
+<h4>입력 형식은 통과했는데 왜 거절될까?</h4><figure class="motion" id="motion-15" data-scene="{&quot;n&quot;:15,&quot;kind&quot;:&quot;branch&quot;,&quot;rules&quot;:[&quot;price &gt; 1000&quot;,&quot;등록할 수 있어요&quot;,&quot;가격 조건을 확인하세요&quot;],&quot;steps&quot;:[[&quot;1001&quot;,true],[&quot;1000&quot;,false],[&quot;999&quot;,false]]}" aria-label="입력 형식은 통과했는데 왜 거절될까?">
+<div class="stage3d" aria-hidden="true"><img alt="" loading="lazy" width="900" height="660" src="assets/steps/15.webp"><canvas width="900" height="660"></canvas></div>
+<ol class="trace"><li><b>오류 버전 · 1001</b><span>성공 문구가 보입니다. 버튼에서 결과를 보여 주는 경로가 작동합니다.</span></li><li><b>오류 버전 · 1000</b><span>1000도 정수 변환에 성공합니다. 그러나 1000 &gt; 1000은 거짓입니다.</span></li><li><b>오류 버전 · 999</b><span>기준보다 낮은 이 금액은 원래 거절됩니다. 1000만 예상과 다릅니다.</span></li></ol></figure></section>
+
 <dl class="tracks"><dt>기본반</dt><dd>기기에서 같은 순서로 1,000원 거절을 재현한다.</dd>
 <dt>심화반</dt><dd>가격 판정과 문구 표시를 구분해 먼저 살펴볼 코드를 찾는다.</dd></dl>
 
@@ -411,9 +545,16 @@ Text(text = result, fontSize = <span class="number">18.sp</span>)</code></pre>
 <ol><li>입력 칸에 정확히 1000이 들어갔는지 확인합니다.</li><li>1001에서 성공 문구가 정상적으로 표시되는지 확인합니다.</li><li>두 입력에 다른 답을 돌려준 checkPrice의 비교식을 살펴봅니다.</li></ol>
 <p class="explain">1001에서 성공 문구가 보이면 성공 결과를 표시하는 경로는 작동합니다. 먼저 1000과 1001을 다르게 판단한 비교식을 확인합니다.</p>
 </section>
+
+<section class="case" id="case-15"><h4>1,001원부터 통과한다는 단서로 알 수 있는 것</h4><p>1,000원은 거절하고 1,001원은 받는다는 관찰만으로는 어떤 줄이 잘못됐는지 확정하기 어렵습니다. 같은 결과를 내는 두 가지 코드를 비교해 봅니다.</p><dl class="pieces"><dt><code>price &gt; 1000</code></dt><dd>기준 숫자는 1000입니다. 비교 기호 때문에 기준과 같은 값이 빠집니다.</dd><dt><code>price &gt;= 1001</code></dt><dd>같은 값도 허용하지만 기준 숫자가 1001로 1원 높습니다. 이 식도 1,001원부터 통과시킵니다.</dd><dt>오류 파일의 단서</dt><dd><code>MIN_PRICE</code> 선언에는 1000이 적혀 있습니다. <code>checkPrice</code>가 실제로 그 상수와 비교하는 줄까지 읽으면 첫 번째 경우임을 알 수 있습니다.</dd></dl><p class="meaning">두 식은 원 단위 정수라면 어떤 금액으로도 결과가 같습니다. 이런 경우에는 시험 금액을 늘려도 두 원인을 구분할 수 없어 실제로 쓴 식을 읽어야 합니다.</p></section>
 </article><article id="block-16">
-<div class="overline">4교시　 21:00~21:50</div>
+<div class="overline"><span>4일차 4교시　 21:00~21:50</span><a href="present.html?day=4#visual-16">원리 그림 크게 보기 ↗</a></div>
 <h3>수정 후 재검사</h3><p>비교 기호 한 곳만 고친 다음 수정 전과 같은 순서로 세 금액을 다시 넣습니다. 기존에 잘되던 동작도 확인합니다.</p>
+<section class="principle" id="principle-16">
+<h4>한 줄을 고치고 같은 세 값을 다시 넣는 이유</h4><figure class="motion" id="motion-16" data-scene="{&quot;n&quot;:16,&quot;kind&quot;:&quot;compare&quot;,&quot;rules&quot;:[&quot;오류 버전 · 초과&quot;,&quot;수정 버전 · 이상&quot;,[999,1000,1001],&quot;gt&quot;,&quot;ge&quot;],&quot;steps&quot;:[999,1000,1001]}" aria-label="한 줄을 고치고 같은 세 값을 다시 넣는 이유">
+<div class="stage3d" aria-hidden="true"><img alt="" loading="lazy" width="900" height="660" src="assets/steps/16.webp"><canvas width="900" height="660"></canvas></div>
+<ol class="trace"><li><b>999원</b><span>허용 범위를 너무 넓히지 않았는지 확인합니다.</span></li><li><b>1,000원</b><span>오류가 난 값만 거절에서 허용으로 바뀌어야 합니다.</span></li><li><b>1,001원</b><span>수정하기 전에도 통과했던 금액이 계속 통과하는지 확인합니다.</span></li></ol></figure></section>
+
 <dl class="tracks"><dt>기본반</dt><dd>1,000원이 허용되도록 고치고 세 금액을 다시 검사한다.</dd>
 <dt>심화반</dt><dd>최저가를 유지하면서 기호만 바꾼 이유를 설명하고 형식 오류도 다시 확인한다.</dd></dl>
 
@@ -432,21 +573,29 @@ Text(text = result, fontSize = <span class="number">18.sp</span>)</code></pre>
 <ol><li>999를 넣고 등록하면 계속 거절됩니다.</li><li>1000과 1001에서는 모두 ‘등록할 수 있어요’가 보입니다.</li><li>심화반은 빈칸과 1,000처럼 쉼표가 있는 값도 다시 검사합니다.</li></ol>
 <p class="explain">세 금액 중 1000만 거절에서 허용으로 바뀝니다. 이 상태로 저장한 파일이 마지막 날의 시작점입니다.</p>
 </section>
+
+<section class="case" id="case-16"><h4>세 가지 검사를 모두 통과한 엉뚱한 수정</h4><p>누군가 비교식을 <code>price != 999</code>로 바꿨다고 가정해 봅니다. Kotlin에서 <code>!=</code>는 두 값이 서로 다르면 참입니다.</p><dl class="pieces"><dt>999원</dt><dd>999와 같으므로 식이 거짓입니다. 예상대로 거절됩니다.</dd><dt>1,000원과 1,001원</dt><dd>두 값 모두 999와 다릅니다. 둘 다 통과하니 세 가지 검사 결과가 전부 예상과 맞습니다.</dd><dt>500원</dt><dd>500도 999와 다르므로 통과합니다. 최저가보다 훨씬 낮은 가격이 등록되는 문제가 드러납니다.</dd></dl><p class="meaning">500원은 이 수정이 틀렸음을 단번에 보여 주는 반례입니다. 경계 근처의 결과가 모두 맞아도 식이 어느 범위까지 허용하는지는 따로 읽어야 합니다.</p></section>
 </article></div>
 </div></section><section class="day wrap" id="day-5">
 <div class="hero">
 <div class="intro"><div class="date">5일차　 /　 1월 15일(금)　 18:00~22:00</div>
 <h2 class="headline">가격 정책에 맞춰<br>판정과 안내 바꾸기</h2>
-<p class="brief">기본반은 최저가를 2,000원으로 올리고 심화반은 50,000원 상한을 추가합니다. 기기에서 동작을 시연한 뒤 수업 중 강사에게 최종 AlbumScreen.kt 한 파일을 제출합니다.</p></div>
+<p class="brief">기본반은 최저가를 2,000원으로 올리고 심화반은 50,000원 상한을 추가합니다. 기기에서 동작을 시연한 뒤 수업 중 강사에게 최종 AlbumScreen.kt 한 파일을 제출합니다.</p>
+<p class="plan">요구사항 분석 · 구현 · 시연과 제출</p></div>
 <div class="request"><p><b>기본반</b>2,000원 이상</p><p><b>심화반</b>1,000원 이상 50,000원 이하</p></div>
 </div>
 <div class="sectionhead"><h2>5일차 수업</h2><a href="present.html?day=5">강사용 발표 화면 ↗</a></div>
 <div class="path">
 <aside><div class="sticky"><nav aria-label="5일차 교시"><a href="#block-17"><span>01</span><b>변경 요청 분석</b><small>18:00~18:50</small></a><a href="#block-18"><span>02</span><b>개별 구현</b><small>19:00~19:50</small></a><a href="#block-19"><span>03</span><b>개별 검증</b><small>20:00~20:50</small></a><a href="#block-20"><span>04</span><b>시연과 제출</b><small>21:00~21:50</small></a></nav>
-<p>매시 50분 수업 후 10분간 쉽니다. 마지막 10분은 작업한 파일과 자리를 정리합니다.</p></div></aside>
+<p>매시 정각부터 50분 수업합니다. 21시 50분에는 작업을 저장하고 자리를 정리합니다.</p></div></aside>
 <div class="lessons"><article id="block-17">
-<div class="overline">1교시　 18:00~18:50</div>
+<div class="overline"><span>5일차 1교시　 18:00~18:50</span><a href="present.html?day=5#visual-17">원리 그림 크게 보기 ↗</a></div>
 <h3>변경 요청 분석</h3><p>두 반 모두 어제 정상 동작을 확인한 코드에서 시작합니다. 각자 맡은 요청에 따라 바꿀 조건과 그대로 둘 조건이 달라집니다.</p>
+<section class="principle" id="principle-17">
+<h4>같은 음반을 서로 다른 가격 정책으로 판정하면</h4><figure class="motion" id="motion-17" data-scene="{&quot;n&quot;:17,&quot;kind&quot;:&quot;compare&quot;,&quot;rules&quot;:[&quot;기본반 · 최저가 변경&quot;,&quot;심화반 · 최고가 추가&quot;,[1000,2000,50001],&quot;basic&quot;,&quot;adv&quot;],&quot;steps&quot;:[1000,2000,50001]}" aria-label="같은 음반을 서로 다른 가격 정책으로 판정하면">
+<div class="stage3d" aria-hidden="true"><img alt="" loading="lazy" width="900" height="660" src="assets/steps/17.webp"><canvas width="900" height="660"></canvas></div>
+<ol class="trace"><li><b>1,000원</b><span>기본반은 최저가를 올렸습니다. 심화반은 예전 최저가를 유지합니다.</span></li><li><b>2,000원</b><span>기본반은 정확히 이 금액부터 허용합니다. 심화반의 허용 범위에도 들어갑니다.</span></li><li><b>50,001원</b><span>수업용 상한은 심화반에만 있습니다. 기본반에서는 이 금액도 허용합니다.</span></li></ol></figure></section>
+
 <dl class="tracks"><dt>기본반</dt><dd>최저가를 2,000원으로 올릴 때 함께 바꿀 안내 문구를 찾는다.</dd>
 <dt>심화반</dt><dd>기존 하한을 유지하면서 50,000원까지 받는 범위 조건을 설계한다.</dd></dl>
 
@@ -463,9 +612,17 @@ Text(text = result, fontSize = <span class="number">18.sp</span>)</code></pre>
 <ol><li>기존 파일을 프로젝트 밖에 백업합니다.</li><li>1000 이상과 50000 이하를 동시에 만족하는지 판정합니다.</li><li>50000은 허용하고 50001은 거절하도록 상한을 정합니다.</li></ol>
 <p class="explain">기본반과 심화반의 요청은 별개입니다. 심화반은 1,000원 하한을 유지합니다.</p>
 </section>
+
+<section class="case" id="case-17"><h4>두 요청을 한 앱에 합치면 누가 손해를 볼까</h4><p>두 반의 요청을 한꺼번에 반영해 2,000원부터 50,000원까지만 받는 앱이 생겼다고 가정합니다. 판매자가 가져온 음반 세 장의 가격을 대입해 봅니다.</p><dl class="pieces"><dt>3,000원</dt><dd>기본반과 심화반 모두 받는 가격입니다. 두 요청을 합친 앱도 이 가격을 받아서 차이가 드러나지 않습니다.</dd><dt>1,500원</dt><dd>심화반은 이 가격을 받아야 합니다. 두 요청을 합친 앱에서는 최저가가 올라가서 거절됩니다.</dd><dt>60,000원</dt><dd>기본반 요청에는 최고가 제한이 없습니다. 두 요청을 합친 앱에서는 상한이 생겨 거절됩니다.</dd></dl><p class="meaning">두 요청이 같은 결과를 내는 가격만 보면 엉뚱한 조건이 섞여도 알아차리기 어렵습니다. 어느 한쪽에서만 허용하는 가격이 변경 범위를 드러냅니다.</p></section>
 </article><article id="block-18">
-<div class="overline">2교시　 19:00~19:50</div>
+<div class="overline"><span>5일차 2교시　 19:00~19:50</span><a href="present.html?day=5#visual-18">원리 그림 크게 보기 ↗</a></div>
 <h3>개별 구현</h3><p>가격을 실제로 비교하는 코드와 판매자에게 기준을 알려 주는 문구를 함께 고칩니다.</p>
+<section class="principle" id="principle-18">
+<h4>두 조건을 동시에 만족해야 하는 한정판 주문</h4><figure class="motion" id="motion-18" data-scene="{&quot;n&quot;:18,&quot;kind&quot;:&quot;branch&quot;,&quot;rules&quot;:[&quot;qty &gt;= 1 &amp;&amp; qty &lt;= 3&quot;,&quot;주문 가능&quot;,&quot;주문 수량 확인&quot;],&quot;steps&quot;:[[&quot;0&quot;,false],[&quot;3&quot;,true],[&quot;4&quot;,false]]}" aria-label="두 조건을 동시에 만족해야 하는 한정판 주문">
+<div class="stage3d" aria-hidden="true"><img alt="" loading="lazy" width="900" height="660" src="assets/steps/18.webp"><canvas width="900" height="660"></canvas></div>
+<ol class="trace"><li><b>주문 수량 0장</b><span>‘1장 이상’이 거짓이라서 &amp;&amp;의 오른쪽 식을 계산하기 전에 거절됩니다.</span></li><li><b>주문 수량 3장</b><span>‘1장 이상’도 ‘3장 이하’도 참입니다. 양 끝의 수량을 모두 포함합니다.</span></li><li><b>주문 수량 4장</b><span>‘1장 이상’은 참이지만 ‘3장 이하’가 거짓입니다. 전체 식은 거짓이 됩니다.</span></li></ol></figure></section>
+<section class="syntax" id="syntax-18"><h4>공연 입장 나이를 두 조건으로 표현하기</h4><div class="sample"><div class="sample-title">Kotlin 읽기 예시</div><pre><code><mark data-hop="0"><span class="keyword">val</span> age = <span class="number">18</span></mark>
+<mark data-hop="3"><span class="keyword">val</span> canEnter</mark> = <mark data-hop="1">age &gt;= <span class="number">15</span></mark> &amp;&amp; <mark data-hop="2">age &lt;= <span class="number">18</span></mark></code></pre><div class="readouts"><p><b>1</b><span>입장하려는 사람의 나이를 18세로 정합니다.</span></p><p><b>2</b><span>18은 15보다 큽니다. 첫 조건이 참이므로 다음 조건도 계산합니다.</span></p><p><b>3</b><span>18은 상한과 같습니다. 두 번째 조건도 참입니다.</span></p><p><b>4</b><span>두 조건이 모두 참이어서 canEnter에는 true가 들어갑니다.</span></p></div></div><dl class="pieces"><dt><code>age &gt;= 15</code></dt><dd>나이가 15세 이상인지 묻습니다. 15세도 포함합니다.</dd><dt><code>&amp;&amp;</code></dt><dd>‘그리고’라고 읽습니다. 양쪽 조건이 모두 참이어야 전체가 참입니다.</dd><dt><code>age &lt;= 18</code></dt><dd>나이가 18세 이하인지 묻습니다. 18세도 포함합니다.</dd><dt><code>canEnter</code></dt><dd>이 공연에 들어갈 수 있는지 판단한 답을 담습니다.</dd></dl><p class="meaning">이 공연은 15세부터 18세까지 입장할 수 있습니다. 18세는 두 조건을 모두 만족합니다. 19세는 두 번째 조건에서 걸려 입장할 수 없습니다.</p></section>
 <dl class="tracks"><dt>기본반</dt><dd>최저가 상수와 가격 안내를 수정하고 다시 실행한다.</dd>
 <dt>심화반</dt><dd>최고가 상수를 추가하고 두 비교식을 결합한 뒤 안내도 수정한다.</dd></dl>
 
@@ -477,19 +634,23 @@ Text(text = result, fontSize = <span class="number">18.sp</span>)</code></pre>
 <p class="explain">안내만 고쳤다면 1999가 여전히 통과합니다. 화면에 새 기준이 보이고 실제로도 1999가 거절되어야 합니다.</p>
 </section><section class="unit">
 <h4>심화반은 두 조건을 &amp;&amp;로 결합</h4>
-<p>Kotlin의 &amp;&amp;는 양쪽 조건이 모두 참일 때만 참을 돌려줍니다.</p>
-<pre><code><span class="keyword">const</span> <span class="keyword">val</span> MIN_PRICE = <span class="number">1000</span>
-<span class="keyword">const</span> <span class="keyword">val</span> MAX_PRICE = <span class="number">50000</span>
-
-<span class="keyword">fun</span> checkPrice(price: Int): Boolean {
-    <span class="keyword">return</span> price &gt;= MIN_PRICE &amp;&amp; price &lt;= MAX_PRICE
-}</code></pre>
+<p>15세부터 18세까지 입장하는 공연을 예로 듭니다. 아래는 나이를 판정하는 함수의 일부입니다. 같은 방식으로 최저가와 최고가를 함께 판단할 수 있습니다.</p>
+<pre><code><span class="keyword">val</span> oldEnough = age &gt;= <span class="number">15</span>
+<span class="keyword">val</span> youngEnough = age &lt;= <span class="number">18</span>
+<span class="keyword">return</span> oldEnough &amp;&amp; youngEnough</code></pre>
 <ol><li>MIN_PRICE를 유지하고 그 아래에 MAX_PRICE 상수를 추가합니다.</li><li>checkPrice에 하한과 상한을 함께 적용합니다.</li><li>PRICE_HINT를 “1,000원 이상 50,000원 이하 입력”으로 바꾸고 다시 실행합니다.</li></ol>
-<p class="explain">두 조건 중 하나만 참이어도 통과시키면 50,001원도 최저가 이상이라는 이유로 허용됩니다. 두 조건을 모두 만족해야 합니다.</p>
+<p class="explain">한 조건만 맞아도 통과시키면 상한을 넘는 50,001원도 최저가 이상이라는 이유로 허용됩니다. 두 조건이 모두 맞는지 확인합니다.</p>
 </section>
+
+<section class="case" id="case-18"><h4>한정판은 한 사람당 한 장에서 세 장까지</h4><p>음반 가게가 주문 수량에 두 조건을 붙였습니다. 적어도 한 장을 사야 하고, 많아도 세 장까지만 살 수 있습니다. Kotlin의 <code>||</code>는 두 조건 중 하나만 참이어도 통과시킵니다.</p><dl class="pieces"><dt>0장</dt><dd>‘세 장 이하’는 참입니다. <code>||</code>로 연결하면 음반이 한 장도 없는 주문을 받아 버립니다.</dd><dt>2장</dt><dd>‘한 장 이상’과 ‘세 장 이하’가 모두 참입니다. <code>&amp;&amp;</code>와 <code>||</code> 중 어느 쪽을 써도 통과합니다.</dd><dt>4장</dt><dd>‘한 장 이상’은 참입니다. <code>||</code>로 연결하면 구매 제한을 넘긴 손님도 주문할 수 있습니다.</dd></dl><p class="meaning">한 주문이 두 제한을 모두 지켜야 할 때는 <code>&amp;&amp;</code>를 씁니다. ‘회원이거나 쿠폰이 있으면 할인’처럼 한 가지만 충족해도 충분한 경우에는 <code>||</code>가 맞습니다.</p></section>
 </article><article id="block-19">
-<div class="overline">3교시　 20:00~20:50</div>
+<div class="overline"><span>5일차 3교시　 20:00~20:50</span><a href="present.html?day=5#visual-19">원리 그림 크게 보기 ↗</a></div>
 <h3>개별 검증</h3><p>가격이 1원 바뀌면서 판정이 달라지는 지점을 시험합니다. 바뀌지 않아야 하는 입력에도 문제가 없는지 살펴봅니다.</p>
+<section class="principle" id="principle-19">
+<h4>경계의 반대편까지 확인하는 두 가지 검사</h4><figure class="motion" id="motion-19" data-scene="{&quot;n&quot;:19,&quot;kind&quot;:&quot;compare&quot;,&quot;rules&quot;:[&quot;기본반 · 2,000원 이상&quot;,&quot;심화반 · 1,000~50,000원&quot;,[1999,2000,50000,50001],&quot;basic&quot;,&quot;adv&quot;],&quot;steps&quot;:[1999,2000,50000,50001]}" aria-label="경계의 반대편까지 확인하는 두 가지 검사">
+<div class="stage3d" aria-hidden="true"><img alt="" loading="lazy" width="900" height="660" src="assets/steps/19.webp"><canvas width="900" height="660"></canvas></div>
+<ol class="trace"><li><b>1,999원</b><span>기본반의 최저가보다 1원 작습니다. 심화반에서는 범위 안입니다.</span></li><li><b>2,000원</b><span>기본반의 첫 허용 가격입니다. 두 반 모두 허용합니다.</span></li><li><b>50,000원</b><span>심화반이 허용하는 마지막 금액입니다. 양쪽 모두 통과합니다.</span></li><li><b>50,001원</b><span>심화반에서만 거절됩니다. 숫자로 입력해야 상한 검사를 거칩니다.</span></li></ol></figure></section>
+
 <dl class="tracks"><dt>기본반</dt><dd>1,000원과 새 최저가 전후 세 금액으로 결과를 확인한다.</dd>
 <dt>심화반</dt><dd>기존 하한과 새 상한 전후 여섯 값 및 빈칸을 검사한다.</dd></dl>
 
@@ -506,9 +667,16 @@ Text(text = result, fontSize = <span class="number">18.sp</span>)</code></pre>
 <ol><li>기본반은 1999와 2000을 이어서 보여 줍니다.</li><li>심화반은 1000이 여전히 허용되는지 보여 준 뒤 50000과 50001을 비교합니다.</li><li>문제가 남으면 해당 입력을 다시 넣고 예상과 다른 문구를 강사에게 보여 줍니다.</li></ol>
 <p class="explain">한 번에 한 조건씩 보여 주면 어떤 수정 때문에 결과가 바뀌었는지 확인할 수 있습니다.</p>
 </section>
+
+<section class="case" id="case-19"><h4>거절 화면이 나와도 상한을 검사하지 못한 경우</h4><p>심화반 앱에서 50,001원이 거절되는지 살펴봅니다. 같은 금액을 뜻해도 입력 모양에 따라 코드가 멈추는 곳이 달라집니다.</p><dl class="pieces"><dt><code>&quot;50,001&quot;</code></dt><dd>쉼표가 있어 ‘숫자를 확인하세요’가 나옵니다. 최고가 조건을 빼먹은 앱도 여기서 거절합니다.</dd><dt><code>&quot;50001&quot;</code></dt><dd>숫자 다섯 자리가 정수로 바뀝니다. ‘가격 조건을 확인하세요’가 나오면 가격 비교까지 도달한 것입니다.</dd><dt><code>&quot;50000&quot;</code></dt><dd>바로 아래 금액에서는 ‘등록할 수 있어요’가 나와야 합니다. 두 결과를 함께 보면 50,000원 자체를 허용하는지도 알 수 있습니다.</dd></dl><p class="meaning">기본반에서도 <code>&quot;1,999&quot;</code>는 형식 검사에서 멈춥니다. 최저가가 바뀌었는지 알려 주는 입력은 쉼표가 없는 <code>&quot;1999&quot;</code>입니다.</p></section>
 </article><article id="block-20">
-<div class="overline">4교시　 21:00~21:50</div>
+<div class="overline"><span>5일차 4교시　 21:00~21:50</span><a href="present.html?day=5#visual-20">원리 그림 크게 보기 ↗</a></div>
 <h3>시연과 제출</h3><p>실습 기기에서 수정한 앱을 직접 시연합니다. 마지막으로 Android Studio에서 저장한 AlbumScreen.kt 한 파일을 수업 중 강사에게 제출합니다.</p>
+<section class="principle" id="principle-20">
+<h4>시연한 화면을 다른 PC에서도 볼 수 있는 이유</h4><figure class="motion" id="motion-20" data-scene="{&quot;n&quot;:20,&quot;kind&quot;:&quot;stack&quot;,&quot;steps&quot;:[[&quot;변경한 파일&quot;,&quot;AlbumScreen.kt&quot;],[&quot;공통 프로젝트&quot;,&quot;AlbumLab&quot;],[&quot;앱 빌드&quot;,&quot;app-debug.apk&quot;],[&quot;동작 확인&quot;,&quot;가격 검사&quot;]]}" aria-label="시연한 화면을 다른 PC에서도 볼 수 있는 이유">
+<div class="stage3d" aria-hidden="true"><img alt="" loading="lazy" width="900" height="660" src="assets/steps/20.webp"><canvas width="900" height="660"></canvas></div>
+<ol class="trace"><li><b>AlbumScreen.kt</b><span>수정한 음반명과 가격 규칙이 들어 있는 소스 파일 한 개를 전달합니다.</span></li><li><b>app/src/main</b><span>강사의 같은 프로젝트에서 기존 파일을 교체합니다. 주변 코드와 설정은 공통입니다.</span></li><li><b>Run</b><span>공통 코드와 변경한 파일을 함께 빌드해 선택한 기기에서 실행합니다.</span></li><li><b>등록</b><span>시연과 같은 가격을 넣고 등록을 누르면 안내 문구와 허용 범위를 다시 볼 수 있습니다.</span></li></ol></figure></section>
+
 <dl class="tracks"><dt>기본반</dt><dd>1,999원과 2,000원으로 최저가 변경을 시연한다.</dd>
 <dt>심화반</dt><dd>1,000원 하한과 50,000원 상한이 모두 적용되는지 시연한다.</dd></dl>
 
@@ -523,8 +691,10 @@ Text(text = result, fontSize = <span class="number">18.sp</span>)</code></pre>
 <p>시연에 사용한 프로젝트의 app 폴더 안에 있는 파일을 제출합니다. 연습용 원본과 이름이 같으므로 경로를 확인합니다.</p>
 <pre><code>app/src/main/java/kr/albumlab/AlbumScreen.kt</code></pre>
 <ol><li>Android Studio에서 마지막 수정을 저장합니다.</li><li>app/src/main 아래 파일을 다시 열어 오늘 바꾼 조건과 안내가 남아 있는지 확인합니다.</li><li>수업 중 강사에게 시연한 앱의 AlbumScreen.kt 한 파일만 전달합니다.</li></ol>
-<p class="explain">프로젝트 안에 같은 코드를 복제하면 선언이 중복되어 빌드가 멈출 수 있습니다. 별도 사본이 필요하면 프로젝트 밖에 보관합니다.</p>
+<p class="explain">app/src/main/java 아래에 같은 패키지와 같은 선언을 복제하면 빌드가 멈출 수 있습니다. 전달할 사본은 프로젝트 밖에 보관합니다.</p>
 </section>
+
+<section class="case" id="case-20"><h4>수정한 파일 하나로 같은 화면을 볼 수 있는 이유</h4><p>강사와 학생이 같은 AlbumLab 프로젝트를 씁니다. 수정한 파일을 넣고 앱을 다시 만든 다음 실행하면, 다음 순서로 화면이 그려집니다.</p><dl class="pieces"><dt><code>MainActivity</code></dt><dd>앱을 열면 <code>onCreate</code>에서 <code>setContent { AlbumLab() }</code>을 실행해 첫 화면을 구성합니다.</dd><dt><code>AlbumLab()</code></dt><dd>음반 아이콘과 ‘음반 등록’ 머리글을 그립니다. 그 아래에서 <code>AlbumScreen()</code>을 호출합니다.</dd><dt><code>AlbumScreen()</code></dt><dd>음반명과 입력 칸, 버튼이 여기에 있습니다. 버튼이 사용하는 가격 규칙과 안내 문구도 같은 파일에 들어 있습니다.</dd></dl><p class="meaning">공통 프로젝트에 화면을 불러오는 코드와 필요한 도구가 준비돼 있어 바뀐 파일 하나로 수정 내용을 전달할 수 있습니다. <code>AlbumScreen.kt</code>만 따로 휴대전화에 설치할 수는 없습니다.</p></section>
 </article></div>
 </div></section>
 <div class="wrap lower">
@@ -542,7 +712,12 @@ Text(text = result, fontSize = <span class="number">18.sp</span>)</code></pre>
 <p>2026년도 전국기능경기대회 모바일앱개발 과제 <i>Vinyl Groove</i> 20쪽과 25~26쪽의 상품 등록 조건을 활용했습니다. 이 예제는 가격만 검사하며 실제 거래나 서버 저장은 하지 않습니다. 마지막 날에는 수업용 변경 조건을 적용합니다.</p>
 <div class="refs"><a href="https://kotlinlang.org/docs/basic-syntax.html">Kotlin 기초 문법 ↗</a>
 <a href="https://developer.android.com/studio/run?hl=ko">앱 실행 ↗</a>
-<a href="https://developer.android.com/develop/ui/compose/state?hl=ko">Compose 상태 ↗</a></div>
+<a href="https://developer.android.com/develop/ui/compose/state?hl=ko">Compose 상태 ↗</a>
+<a href="https://kotlinlang.org/docs/control-flow.html">Kotlin 조건문 ↗</a>
+<a href="https://kotlinlang.org/docs/lambdas.html">람다 ↗</a>
+<a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.text/to-int-or-null.html">정수 변환 ↗</a>
+<a href="https://developer.android.com/develop/ui/compose/mental-model?hl=ko">Compose 재구성 ↗</a></div>
+<p class="credit">실행 화면은 수업용 앱을 Robolectric API 35 환경에서 캡처했습니다. 동작 원리는 <a href="vendor/three-license.txt">Three.js</a>로 그린 설명용 모형입니다.</p>
 </section>
 </div></main>
 <footer><div class="wrap">모바일앱개발 강의 교재　 2027년 1월 11~15일<a href="#day-1">첫 수업으로 ↑</a></div></footer>
